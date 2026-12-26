@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz CQC Merci — App gratuita per l'esame CQC Merci</title>
+<meta name="description" content="App Android gratuita e open source per prepararsi all'esame CQC Merci: simulazioni d'esame con 70 domande ministeriali, schede con correzione immediata, ripasso intelligente degli errori e indice di preparazione. Senza pubblicità, senza registrazione.">
+<meta property="og:title" content="Quiz CQC Merci — App gratuita per l'esame CQC Merci">
+<meta property="og:description" content="Simulazioni d'esame vere, schede con correzione immediata, ripasso intelligente e indice di preparazione. Gratis, senza pubblicità.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrliu86.github.io/quiz-cqc-merci/">
+<meta property="og:image" content="https://mrliu86.github.io/quiz-cqc-merci/screenshots/1-home.png">
+<link rel="icon" href="fdroid/repo/icon.png">
+<style>
+:root{--bg:#06121f;--bg2:#0b1e33;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);
+--txt:#f2f6fb;--mut:#a9bccd;--red:#e63946;--amber:#ffb703;--blue:#4cc9f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:
+radial-gradient(900px 500px at 80% -10%,rgba(76,201,240,.18),transparent 60%),
+radial-gradient(700px 500px at -10% 20%,rgba(230,57,70,.14),transparent 60%),
+linear-gradient(180deg,var(--bg),var(--bg2));color:var(--txt);line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 30px;text-align:center}
+.icon{width:104px;height:104px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:18px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:clamp(1rem,2.6vw,1.25rem);max-width:640px;margin:0 auto}
+.badges{margin:18px 0 4px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);background:var(--card);border-radius:999px;
+padding:5px 13px;font-size:.85rem;color:var(--mut)}
+.cta{margin:28px 0 10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:16px;
+padding:15px 26px;font-size:1.05rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:linear-gradient(135deg,var(--red),#b81f2d);color:#fff;
+box-shadow:0 12px 28px rgba(230,57,70,.35)}
+.btn-alt{border:1px solid var(--line);background:var(--card);color:var(--txt)}
+.note{color:var(--mut);font-size:.9rem}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:34px 4px 14px;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 auto;scroll-snap-align:center;text-align:center}
+.shots img{width:min(230px,68vw);border-radius:26px;border:1px solid var(--line);
+box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.shots figcaption{color:var(--mut);font-size:.9rem;margin-top:9px}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:44px 0 18px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card .em{font-size:1.7rem}
+.card h3{margin:8px 0 6px;font-size:1.08rem}
+.card p{color:var(--mut);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step b.n{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;
+justify-content:center;background:var(--amber);color:#201500;margin-bottom:10px}
+.step p{color:var(--mut);font-size:.95rem}
+code{background:rgba(255,255,255,.09);padding:2px 7px;border-radius:7px;font-size:.85em;
+word-break:break-all}
+a{color:var(--blue)}
+footer{margin:56px 0 0;padding:28px 0 44px;border-top:1px solid var(--line);
+color:var(--mut);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="icon" src="fdroid/repo/icon.png" alt="Icona Quiz CQC Merci">
+  <h1>🚛 Quiz CQC Merci</h1>
+  <p class="sub">L'app gratuita per prepararsi all'esame <strong>CQC Merci</strong>,
+  creata da un candidato per i candidati. Simulazioni vere, ripasso intelligente
+  e un indice che ti dice se sei pronto.</p>
+  <div class="badges">
+    <span>✅ Gratis</span><span>🚫 Nessuna pubblicità</span>
+    <span>🔓 Open source</span><span>📴 Funziona offline</span>
+    <span>👤 Nessuna registrazione</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-main" href="https://github.com/MRliu86/quiz-cqc-merci/releases/latest">⬇️ Scarica l'app (Android)</a>
+    <a class="btn btn-alt" href="https://github.com/MRliu86/quiz-cqc-merci">Codice sorgente su GitHub</a>
+  </div>
+  <p class="note">Scarica il file <strong>.apk</strong> dell'ultima versione e installalo:
+  Android potrebbe chiederti di consentire l'installazione da questa origine.</p>
+</header>
+
+<section class="shots" aria-label="Screenshot dell'app">
+  <figure><img src="screenshots/1-home.png" alt="Schermata principale con indice di preparazione"><figcaption>Home e indice di preparazione</figcaption></figure>
+  <figure><img src="screenshots/2-simulazione.png" alt="Simulazione d'esame con 70 domande"><figcaption>Simulazione d'esame</figcaption></figure>
+  <figure><img src="screenshots/3-schede.png" alt="Schede con correzione immediata"><figcaption>Schede con correzione immediata</figcaption></figure>
+  <figure><img src="screenshots/4-studio.png" alt="Studio per capitolo"><figcaption>Studio per capitolo</figcaption></figure>
+  <figure><img src="screenshots/6-profilo.png" alt="Profilo con calendario presenze del corso"><figcaption>Profilo e calendario presenze</figcaption></figure>
+  <figure><img src="screenshots/5-pianificatore.png" alt="Pianificatore viaggio camion"><figcaption>Pianificatore viaggio camion</figcaption></figure>
+</section>
+
+<h2>Cosa trovi dentro</h2>
+<div class="grid">
+  <div class="card"><div class="em">📝</div><h3>Simulazione d'esame vera</h3>
+  <p>70 domande vero/falso: 40 di parte comune + 30 di specializzazione merci,
+  timer di 90 minuti, massimo 7 errori. Come all'esame vero.</p></div>
+  <div class="card"><div class="em">🗂️</div><h3>Schede con correzione immediata</h3>
+  <p>Allenati per capitolo e scopri subito se hai risposto bene, con la
+  spiegazione della risposta corretta.</p></div>
+  <div class="card"><div class="em">🧠</div><h3>Ripasso intelligente</h3>
+  <p>Gli errori tornano dopo 1, 3 e 7 giorni, finché non li impari davvero.
+  Niente più domande sbagliate dimenticate.</p></div>
+  <div class="card"><div class="em">🎯</div><h3>Indice di preparazione</h3>
+  <p>Un punteggio trasparente che combina simulazioni, precisione e ripassi
+  per dirti quanto sei vicino a essere pronto.</p></div>
+  <div class="card"><div class="em">📅</div><h3>Calendario del corso</h3>
+  <p>Segna le ore di presenza in autoscuola e l'app stima quando finirai la
+  teoria e quando potrai dare l'esame.</p></div>
+  <div class="card"><div class="em">🗺️</div><h3>Pianificatore viaggio camion</h3>
+  <p>Tempi di guida, pause e riposi calcolati dal percorso: utile già da
+  candidato, prezioso quando inizierai a viaggiare.</p></div>
+  <div class="card"><div class="em">🔊</div><h3>Lettura vocale e PDF</h3>
+  <p>Ascolta le domande lette ad alta voce ed esporta schede, simulazioni ed
+  errori in PDF da ripassare su carta.</p></div>
+  <div class="card"><div class="em">🌙</div><h3>Bella e personalizzabile</h3>
+  <p>Tema chiaro e scuro, effetto vetro, orientamento verticale e orizzontale,
+  colori e sfondo a tua scelta.</p></div>
+</div>
+
+<h2>Come installarla</h2>
+<div class="steps">
+  <div class="step"><b class="n">1</b><h3>Scarica l'APK</h3>
+  <p>Tocca il pulsante di download qui sopra e scarica il file
+  <code>.apk</code> dell'ultima versione.</p></div>
+  <div class="step"><b class="n">2</b><h3>Installa</h3>
+  <p>Apri il file scaricato. Se Android lo chiede, consenti l'installazione
+  da questa origine: è normale per le app fuori dal Play Store.</p></div>
+  <div class="step"><b class="n">3</b><h3>Aggiornamenti automatici</h3>
+  <p>Per ricevere le nuove versioni da solo, aggiungi il repository in
+  <strong>Droid-ify</strong>: <code>https://mrliu86.github.io/quiz-cqc-merci/fdroid/repo</code>
+  oppure scarica ogni volta l'ultima release da GitHub.</p></div>
+</div>
+
+<footer>
+  <p>Domande e risposte dal listato CQC del Ministero delle Infrastrutture e dei
+  Trasporti (capitoli 1–13). Le spiegazioni sono note di studio.<br>
+  Applicazione di studio <strong>non ufficiale</strong>, non affiliata al Ministero.</p>
+  <p style="margin-top:12px">Creata da <strong>Formato Leonardagoro</strong> ·
+  Licenza MIT · <a href="https://github.com/MRliu86/quiz-cqc-merci/issues">Segnala un problema o proponi un'idea</a></p>
+</footer>
+</div>
+</body>
+</html>

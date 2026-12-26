@@ -6,8 +6,9 @@ CQC Merci in Italia.
 ## Screenshot
 
 <p>
-  <img src="docs/screenshots/1-home.png" width="220" alt="Home">
+  <img src="docs/screenshots/1-home.png" width="220" alt="Home con indice di preparazione e coach">
   <img src="docs/screenshots/2-simulazione.png" width="220" alt="Simulazione d'esame">
+  <img src="docs/screenshots/6-profilo.png" width="220" alt="Profilo candidato e calendario presenze">
   <img src="docs/screenshots/3-schede.png" width="220" alt="Schede con correzione immediata">
   <img src="docs/screenshots/4-studio.png" width="220" alt="Studio per capitolo">
   <img src="docs/screenshots/5-pianificatore.png" width="220" alt="Pianificatore viaggio camion">
@@ -17,15 +18,30 @@ CQC Merci in Italia.
 
 - Simulazione d'esame: 70 domande Vero/Falso, 40 parte comune +
   30 specialistica merci, timer 90 minuti, massimo 7 errori
+- Indice di preparazione 0–100 con formula trasparente (provvisorio,
+  massimo 69, finché non fai una simulazione completa)
+- Il tuo coach in Home: ti dice cosa ripassare oggi
+- Ripasso intelligente degli errori dopo 1, 3 e 7 giorni
+- Quiz su misura per capitolo, numero di domande e fonte
+- Storico completo delle sessioni e statistiche di studio
+- Profilo candidato: foto, dati, corso CQC (accelerato 140 ore,
+  ordinario 280 o personalizzato), calendario presenze con ore
+  frequentate/mancanti e stima di fine teoria e scadenza esame
 - Schede con correzione immediata e spiegazioni
-- Ripasso degli errori
-- Studio per capitolo e ricerca nelle domande
-- Statistiche di studio
-- Lettura vocale delle domande
-- Esportazione PDF
+- Studio per capitolo, video e ricerca nelle domande
+- Lettura vocale delle domande ed esportazione PDF
 - Pianificatore viaggio camion con profili veicolo
-- Tema chiaro/scuro, sfondo e colori personalizzabili
+- Interfaccia "Notte in autostrada", tema chiaro/scuro, effetto
+  Liquid Glass, esame e schede a due colonne in orizzontale
+- Solo barra di navigazione inferiore: Home, Esame, Schede, Studio,
+  Viaggio, Profilo
 
 Domande e risposte corrette dal listato CQC pubblicato dal Ministero
 delle Infrastrutture e dei Trasporti. Le spiegazioni sono note di
 studio non ufficiali. Applicazione non affiliata al Ministero.
+
+Foto, dati del profilo e presenze restano solo sul telefono.
+
+## Licenza
+
+MIT — vedi LICENSE.

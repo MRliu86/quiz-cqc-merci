@@ -158,16 +158,76 @@ body{background:radial-gradient(640px 340px at 90% -60px,rgba(230,51,41,.3),tran
 .card,section{backdrop-filter:blur(12px)}
 button{transition:transform .12s ease}button:active{transform:scale(.97)}
 </style>
-<style id="chiaroPlanner301">input::placeholder,textarea::placeholder{color:#b8c9dc;opacity:1}</style></head>
+<style id="chiaroPlanner301">input::placeholder,textarea::placeholder{color:#b8c9dc;opacity:1}</style><!--V34-PLANNER-STYLE-START-->
+<style id="v34PlannerStyle">
+/* Tema planner sincronizzato con l'app: scuro blu notte / chiaro iOS chiaro.
+   Sovrascrive le variabili esistenti (anche quelle forzate da nottePlanner). */
+html[data-theme="dark"]{color-scheme:dark;
+ --bg:#050f22;--surface:#0d2140;--surface2:#142c52;--ink:#f2f7ff;--muted:#a8bed8;
+ --line:rgba(140,175,220,.25);--navy:#071f45;--navy2:#0a3d91;--yellow:#ffb43c;
+ --yellow-ink:#231a00;--red:#ff453a;--green:#30d158;--blue:#5eb1ff;
+ --amber-bg:rgba(255,159,10,.16);--amber-ink:#ffd08a;
+ --danger-bg:rgba(255,69,58,.16);--danger-ink:#ffb3ad;--ok-bg:rgba(48,209,88,.16);
+ --shadow:0 12px 32px rgba(0,0,0,.38)}
+html[data-theme="light"]{color-scheme:light;
+ --bg:#f2f2f7;--surface:#ffffff;--surface2:#f2f2f7;--ink:#1c1c1e;--muted:#5c5c60;
+ --line:rgba(60,60,67,.20);--navy:#0a3d91;--navy2:#007aff;--yellow:#ff9500;
+ --yellow-ink:#231a00;--red:#d70015;--green:#248a3d;--blue:#0062cc;
+ --amber-bg:#fff4d6;--amber-ink:#7a4a00;
+ --danger-bg:#fdecea;--danger-ink:#8c1d12;--ok-bg:#e4f6e9;
+ --shadow:0 8px 24px rgba(16,32,60,.10)}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#0a1c38,#050f22 280px) fixed!important;color:var(--ink)}
+html[data-theme="light"] body{background:#f2f2f7!important;color:var(--ink)}
+html[data-theme="light"] .hero{background:linear-gradient(140deg,#e3efff,#ffffff)!important;color:var(--ink)!important;border:1px solid rgba(0,122,255,.25)}
+html[data-theme="light"] .hero p{color:var(--muted)!important}
+html[data-theme="light"] .badge{color:#0062cc!important;border-color:rgba(0,122,255,.35)!important;background:rgba(0,122,255,.08)!important}
+html[data-theme="dark"] .hero{background:linear-gradient(140deg,#0a3d91,#071f45)!important;color:#fff!important}
+.card,section.card{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)}
+input,select,textarea{background:var(--surface2)!important;color:var(--ink)!important;border:1.5px solid var(--line)}
+input::placeholder,textarea::placeholder{color:var(--muted)!important;opacity:.85}
+.hint,.small,.meta,footer{color:var(--muted)!important}
+.btn.soft{background:var(--surface2)!important;color:var(--ink)!important;border:1.5px solid var(--line)}
+.v34grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:900px){.v34grid{grid-template-columns:1fr}}
+.v34status{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--ok-bg);color:var(--ink);font-weight:600;line-height:1.5}
+.v34status.show{display:block}.v34status.error{background:var(--danger-bg);color:var(--danger-ink)}
+.v34box{margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;line-height:1.55;color:var(--ink)}
+.v34check{list-style:none;margin:12px 0;padding:0;display:grid;gap:9px}
+.v34check li{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;line-height:1.5}
+.v34check label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600;cursor:pointer}
+.v34check input[type=checkbox]{width:24px;height:24px;flex:0 0 auto;accent-color:var(--blue)}
+.v34check li.done{opacity:.65}.v34check li.done span{text-decoration:line-through}
+.v34preview{display:none;width:100%;max-height:320px;object-fit:contain;background:var(--surface2);border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.v34raw{min-height:120px;resize:vertical;width:100%}
+.v34file{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 16px;border-radius:14px;font-weight:700;text-align:center;cursor:pointer;background:var(--blue);color:#fff}
+html[data-theme="dark"] .v34file{color:#04101f}
+.v34file.soft{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.v34poi{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:14px;margin-top:10px;line-height:1.5;color:var(--ink)}
+.v34poi h4{margin:0 0 5px;color:var(--ink)}
+.v34steps{max-height:320px;overflow:auto;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px;color:var(--ink)}
+.v34steps li{margin:7px 0;line-height:1.45}
+.v34svg{width:100%;height:auto;display:block;background:var(--surface2);border-radius:14px;margin-top:12px}
+.v34saved{border-top:1px solid var(--line);padding:12px 0;line-height:1.55}
+.v34confirm{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:650;cursor:pointer}
+.v34confirm input[type=checkbox]{width:24px;height:24px;flex:0 0 auto;accent-color:var(--blue)}
+</style>
+<!--V34-PLANNER-STYLE-END-->
+<style id="v341PlannerStyle">button{border:1.5px solid #d9a441!important;box-shadow:inset 0 1px 0 rgba(255,235,200,.5)!important}button.on,button.primary{background:linear-gradient(180deg,#f6c877,#e8a83e)!important;color:#2a1c02!important;border-color:#b97e1e!important}</style></head>
 <body>
+<!--V34-PLANNER-THEME-START-->
+<script id="v34ThemeInit">(function(){try{var t=localStorage.getItem('cqcTheme');
+document.documentElement.dataset.theme=(t==='light')?'light':'dark';
+document.documentElement.style.colorScheme=document.documentElement.dataset.theme;
+}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<!--V34-PLANNER-THEME-END-->
 <main class="wrap">
   <section class="hero">
     <h1>Partenza e destinazione: il resto lo calcola l’app</h1>
-    <p>Km automatici, pause pianificate a 4 h 15, riposi, carburante e soste lungo il percorso. Per guidare, apri la destinazione in <strong>Google Maps</strong> con i pulsanti del percorso.</p>
+    <p>Km automatici, pause pianificate a 4 h 15, riposi, carburante e soste lungo il percorso. I pulsanti Google Maps aprono un <strong>percorso auto</strong> (ricalcolato per auto, <strong>NON è navigazione camion</strong>): per il camion usa il percorso HGV qui sotto e verifica sempre divieti e segnaletica.</p>
     <div class="badges">
       <span class="badge">Nessun km da inserire</span>
       <span class="badge">Soste 15–30 min prima dei limiti</span>
-      <span class="badge">Esportabile su altri dispositivi</span><span class="badge">Versione 0.2 · Google Maps integrato</span>
+      <span class="badge">Esportabile su altri dispositivi</span><span class="badge">Versione 0.3 · Google Maps integrato</span>
     </div>
     <div class="btn-row" style="margin-top:14px">
       
@@ -285,13 +345,173 @@ renderProfiles();
         <div><label for="fuelPrice">Prezzo gasolio (€/L)</label><input id="fuelPrice" type="number" min="0" max="5" step="0.01" value="1.75"></div>
       </div>
       <div class="alert">
-        <strong>Google Maps</strong> si apre direttamente dai pulsanti del percorso e delle soste.
+        <strong>Percorso auto Google Maps</strong> (ricalcolato per auto, NON è navigazione camion): si apre dai pulsanti del percorso e delle soste, ma non conosce altezza, peso e divieti del camion.
         <button class="btn soft" id="copyProfileBtn" type="button">Copia dati camion</button>
       </div>
     </section>
   </div>
 
-  <section class="card" id="resultCard" aria-labelledby="result-title" style="margin-top:14px">
+  <!--V34-PLANNER-HTML-START-->
+<div id="v34Host">
+<section class="card" style="margin-top:14px" aria-labelledby="v34HgvTitle">
+ <h2 id="v34HgvTitle">🚛 Percorso camion HGV — openrouteservice</h2>
+ <p class="hint">Calcolo con profilo <b>driving-hgv</b> su dati OpenStreetMap: usa lunghezza, larghezza, altezza, massa, carico per asse e ADR sì/no del profilo camion qui sopra. Serve la <b>tua chiave gratuita openrouteservice</b>: nessuna chiave è incorporata nell'app.</p>
+ <div class="alert"><strong>Limiti da sapere prima di partire</strong>
+ Un divieto, ponte basso o limite non mappato in OpenStreetMap <b>non</b> viene evitato. Niente traffico live, niente pedaggi camion, niente categorie galleria ADR garantite. Il risultato non è garantito legale o sicuro: segnaletica, ordinanze temporanee, permessi e divieti sul posto prevalgono sempre.</div>
+ <div id="v34TruckSummary" class="v34box">Profilo camion: caricamento…</div>
+ <div class="fields">
+  <div><label for="v34ActualWeight">Massa attuale stimata (t)</label>
+   <input id="v34ActualWeight" type="number" min="0" max="80" step="0.1" placeholder="Es. 38,5"></div>
+  <div><label for="v34AxleLoad">Carico asse più pesante (t)</label>
+   <input id="v34AxleLoad" type="number" min="0" max="20" step="0.1" placeholder="Es. 11,5"></div>
+  <div><label for="v34Euro">Classe Euro / emissioni</label>
+   <input id="v34Euro" type="text" placeholder="Es. Euro VI"></div>
+  <div><label for="v34Tunnel">Codice galleria ADR</label>
+   <input id="v34Tunnel" type="text" placeholder="B, C, D o E se noto"></div>
+  <div><label for="v34HeightMargin">Margine altezza (m)</label>
+   <input id="v34HeightMargin" type="number" min="0" max="0.5" step="0.01" value="0.10"></div>
+  <div><label for="v34Hazmat">Merci pericolose ADR</label>
+   <select id="v34Hazmat"><option value="no" selected>ADR: no</option><option value="yes">ADR: sì</option></select></div>
+ </div>
+ <p class="small">Il profilo completo (dimensioni, massa, assi, carico per asse, ADR) si salva automaticamente su questo dispositivo.</p>
+ <label for="v34OrsKey">Chiave openrouteservice dell'utente</label>
+ <input id="v34OrsKey" type="password" autocomplete="off" placeholder="Incolla qui la tua chiave ORS">
+ <p class="small">La chiave resta salvata <b>solo su questo dispositivo</b> (localStorage) e viene inviata solo a openrouteservice per il calcolo HGV. Non è nel codice e non viene registrata altrove. <a href="https://openrouteservice.org/dev/#/signup" target="_blank" rel="noopener">Richiedi una chiave gratuita</a> (link esterno, si apre al tocco).</p>
+ <div class="btn-row">
+  <button class="btn soft" id="v34OrsKeySave" type="button">Salva chiave sul dispositivo</button>
+  <button class="btn soft" id="v34OrsKeyClear" type="button">Cancella chiave</button>
+ </div>
+ <div class="btn-row">
+  <button class="btn primary" id="v34OrsCalc" type="button" style="margin-top:0">Calcola percorso HGV</button>
+  <button class="btn soft" id="v34OrsGpx" type="button" disabled>Scarica GPX HGV</button>
+ </div>
+ <p class="small">Rete usata da questa sezione, solo quando premi il pulsante: Nominatim (ricerca località) e openrouteservice (percorso HGV). Partenza e destinazione del riquadro “Viaggio” devono essere compilate e verificate.</p>
+ <div class="v34status" id="v34OrsStatus" role="status" aria-live="polite"></div>
+ <div id="v34OrsResult"></div>
+
+ <h3>✅ Checklist verifica pre-partenza</h3>
+ <ul class="v34check" id="v34Checklist"></ul>
+ <div class="btn-row">
+  <button class="btn soft" id="v34CheckReset" type="button">Azzera checklist</button>
+  <button class="btn soft" id="v34BanRefresh" type="button">Aggiorna divieti</button>
+ </div>
+ <h3>🚫 Calendario divieti Italia &gt; 7,5 t</h3>
+ <div id="v34BanBox" class="v34box">Controllo divieti in corso…</div>
+ <p class="small">Prossimi divieti <b>noti in via generale</b>: domeniche e festività nazionali italiane (fisse + Lunedì dell'Angelo calcolato), fascia tipica indicativa 9:00–22:00 (7:00–22:00 nei mesi estivi). Non include sabati/venerdì estivi aggiuntivi, deroghe, divieti locali, ZTL/LEZ e Paesi esteri. <b>Verifica sempre sul calendario ufficiale MIT</b> dell'anno di viaggio prima di partire. <a href="https://mit.gov.it" target="_blank" rel="noopener">Sito MIT</a> (link esterno).</p>
+</section>
+
+<div class="v34grid">
+<section class="card" aria-labelledby="v34CmrTitle">
+ <h2 id="v34CmrTitle">📄 CMR / foglio di viaggio da foto</h2>
+ <p class="hint">Fotografa il foglio: l'anteprima resta <b>sul dispositivo, nessuna foto viene caricata</b>. Se il browser supporta la lettura testo integrata viene proposta la destinazione; altrimenti leggi il foglio e compila/incolla il testo: il parser propone la destinazione in un campo <b>modificabile da confermare</b>.</p>
+ <div class="btn-row">
+  <label class="v34file">📷 Apri fotocamera CMR<input id="v34CmrCamera" type="file" accept="image/*" capture="environment" hidden></label>
+  <label class="v34file soft">Carica foto CMR<input id="v34CmrFile" type="file" accept="image/*" hidden></label>
+ </div>
+ <img class="v34preview" id="v34CmrPreview" alt="Anteprima foto CMR">
+ <div class="v34status" id="v34CmrStatus" role="status" aria-live="polite"></div>
+ <label for="v34CmrDestination">Destinazione proposta — verifica e correggi</label>
+ <input id="v34CmrDestination" type="text" placeholder="Es. Via Roma 10, 20121 Milano">
+ <label for="v34CmrOrigin">Partenza — verifica e correggi</label>
+ <input id="v34CmrOrigin" type="text" placeholder="Coordinate o indirizzo di partenza">
+ <div class="btn-row">
+  <button class="btn soft" id="v34CmrGeo" type="button">📍 Usa posizione del dispositivo</button>
+  <button class="btn soft" id="v34CmrParse" type="button">Analizza testo e proponi destinazione</button>
+ </div>
+ <label for="v34CmrRaw">Testo del foglio (incolla o scrivi, modificabile)</label>
+ <textarea class="v34raw" id="v34CmrRaw" placeholder="Se la lettura automatica non è disponibile, incolla o scrivi qui il testo del CMR, poi analizzalo."></textarea>
+ <label class="v34confirm"><input type="checkbox" id="v34CmrConfirm">
+  <span>Ho verificato partenza e destinazione: sono corrette e complete.</span></label>
+ <button class="btn primary" id="v34CmrApply" type="button">Conferma e compila viaggio</button>
+ <p class="small">La conferma compila solo i campi partenza/destinazione: il calcolo parte quando premi tu il pulsante di calcolo. Se neghi il permesso posizione, inserisci la partenza a mano.</p>
+</section>
+
+<section class="card" aria-labelledby="v34TachoTitle">
+ <h2 id="v34TachoTitle">🧾 Cronotachigrafo da foto</h2>
+ <p class="hint">Fotografa stampa o scontrino tachigrafo: l'anteprima resta <b>sul dispositivo, nessuna foto viene caricata</b>. I tempi vanno in campi <b>modificabili</b> (lettura integrata se supportata, incolla-testo o inserimento manuale sempre visibile). <b>Niente viene salvato o usato nei calcoli senza la tua conferma esplicita.</b></p>
+ <div class="btn-row">
+  <label class="v34file">📷 Apri fotocamera tachigrafo<input id="v34TachoCamera" type="file" accept="image/*" capture="environment" hidden></label>
+  <label class="v34file soft">Carica foto scontrino<input id="v34TachoFile" type="file" accept="image/*" hidden></label>
+ </div>
+ <img class="v34preview" id="v34TachoPreview" alt="Anteprima foto cronotachigrafo">
+ <div class="v34status" id="v34TachoStatus" role="status" aria-live="polite"></div>
+ <div class="fields">
+  <div><label for="v34TachoDriveDay">Guida giornaliera (hh:mm)</label>
+   <input id="v34TachoDriveDay" type="text" inputmode="numeric" placeholder="Es. 07:35"></div>
+  <div><label for="v34TachoDriveBlock">Guida dall'ultima pausa (hh:mm)</label>
+   <input id="v34TachoDriveBlock" type="text" inputmode="numeric" placeholder="Es. 03:50"></div>
+  <div><label for="v34TachoDriveWeek">Guida settimanale (hh:mm)</label>
+   <input id="v34TachoDriveWeek" type="text" inputmode="numeric" placeholder="Es. 38:20"></div>
+  <div><label for="v34TachoBreak">Ultima pausa (hh:mm)</label>
+   <input id="v34TachoBreak" type="text" inputmode="numeric" placeholder="Es. 00:45"></div>
+  <div><label for="v34TachoRest">Riposo giornaliero (hh:mm)</label>
+   <input id="v34TachoRest" type="text" inputmode="numeric" placeholder="Es. 11:00"></div>
+  <div><label for="v34TachoWhen">Data/ora stampa</label>
+   <input id="v34TachoWhen" type="text" placeholder="Come stampato sullo scontrino"></div>
+ </div>
+ <label for="v34TachoRaw">Testo dello scontrino (incolla o scrivi, modificabile)</label>
+ <textarea class="v34raw" id="v34TachoRaw" placeholder="Se la lettura automatica non è disponibile, incolla o scrivi qui i dati dello scontrino, poi analizzali."></textarea>
+ <label class="v34confirm"><input type="checkbox" id="v34TachoConfirm">
+  <span>Ho verificato ogni tempo sullo scontrino/tachigrafo: i valori sono corretti.</span></label>
+ <div class="btn-row">
+  <button class="btn soft" id="v34TachoParse" type="button">Analizza testo</button>
+  <button class="btn primary" id="v34TachoSave" type="button" style="margin-top:0">Conferma e salva dati</button>
+ </div>
+ <div id="v34TachoSaved"></div>
+</section>
+</div>
+
+<section class="card" style="margin-top:14px" aria-labelledby="v34PauseTitle">
+ <h2 id="v34PauseTitle">⏸️ Finestre pausa — Reg. (CE) 561/2006</h2>
+ <p class="hint">Calcolatore semplice sui <b>dati che inserisci tu</b>: non legge il tachigrafo. Pausa di 45 minuti dopo al massimo 4 h 30 di guida (frazionabile in 15 + 30 minuti, in quest'ordine, entro le 4 h 30). Guida giornaliera 9 h, estendibile a 10 h al massimo due volte a settimana.</p>
+ <div class="fields">
+  <div><label for="v34PauseStart">Ora di partenza / ripresa guida</label>
+   <input id="v34PauseStart" type="datetime-local"></div>
+  <div><label for="v34PauseBlock">Guida già fatta dall'ultima pausa (hh:mm)</label>
+   <input id="v34PauseBlock" type="text" inputmode="numeric" placeholder="Es. 01:20"></div>
+  <div><label for="v34PauseDay">Guida già fatta oggi (hh:mm)</label>
+   <input id="v34PauseDay" type="text" inputmode="numeric" placeholder="Es. 03:40"></div>
+  <div><label for="v34PauseSplit">Pausa già fatta in questo blocco</label>
+   <select id="v34PauseSplit">
+    <option value="0" selected>Nessuna</option>
+    <option value="15">15 minuti (prima parte: restano 30)</option>
+    <option value="45">45 minuti (pausa completa fatta)</option>
+   </select></div>
+ </div>
+ <div class="btn-row">
+  <button class="btn primary" id="v34PauseCalc" type="button" style="margin-top:0">Calcola prossima pausa e fine giornata</button>
+  <button class="btn soft" id="v34PauseFromTacho" type="button">Usa dati tachigrafo confermati</button>
+ </div>
+ <div class="v34status" id="v34PauseStatus" role="status" aria-live="polite"></div>
+ <div id="v34PauseResult" class="v34box">Inserisci ora di partenza e guida già fatta, poi calcola. Assunzione dichiarata: da quell'ora guidi in modo continuativo, senza altri lavori/pause non inseriti.</div>
+</section>
+
+<section class="card" style="margin-top:14px" aria-labelledby="v34StopsTitle">
+ <h2 id="v34StopsTitle">🍽️ Trattorie e aree di pausa/sosta</h2>
+ <p class="hint">Ricerca OpenStreetMap (Overpass) intorno a destinazione, partenza, tua posizione o metà del percorso HGV calcolato. Criteri trasparenti: distanza in linea d'aria e tag OSM disponibili (hgv, posti, doccia, WC, orari). <b>Nessuna garanzia</b> di posto libero, docce funzionanti, accesso bilico o qualità: chiama prima e tieni un'alternativa.</p>
+ <label for="v34StopsRadius">Raggio di ricerca</label>
+ <select id="v34StopsRadius">
+  <option value="5000">5 km</option>
+  <option value="10000" selected>10 km</option>
+  <option value="20000">20 km</option>
+ </select>
+ <div class="btn-row three">
+  <button class="btn soft" type="button" data-v34poi="food-destination">Trattorie vicino destinazione</button>
+  <button class="btn soft" type="button" data-v34poi="rest-destination">Aree pausa vicino destinazione</button>
+  <button class="btn soft" type="button" data-v34poi="food-origin">Trattorie vicino partenza</button>
+  <button class="btn soft" type="button" data-v34poi="rest-origin">Aree pausa vicino partenza</button>
+  <button class="btn soft" type="button" data-v34poi="food-position">Trattorie vicino a me</button>
+  <button class="btn soft" type="button" data-v34poi="rest-position">Aree pausa vicino a me</button>
+  <button class="btn soft" type="button" data-v34poi="food-route">Trattorie a metà percorso HGV</button>
+  <button class="btn soft" type="button" data-v34poi="rest-route">Aree pausa a metà percorso HGV</button>
+ </div>
+ <p class="small">Rete usata solo al tocco: Overpass (dati OSM) ed eventualmente Nominatim per localizzare partenza/destinazione. I link mappa per risultato sono <b>percorso auto Google Maps (ricalcolato per auto, NON è navigazione camion)</b> oppure OpenStreetMap.</p>
+ <div class="v34status" id="v34StopsStatus" role="status" aria-live="polite"></div>
+ <div id="v34StopsResult"></div>
+</section>
+</div>
+<!--V34-PLANNER-HTML-END-->
+<section class="card" id="resultCard" aria-labelledby="result-title" style="margin-top:14px">
     <h2 id="result-title">Piano di viaggio</h2>
     <p class="hint" id="resultHint">Premi “Calcola percorso e soste”: qui compariranno km, orari, carburante, soste e pulsanti navigatore.</p>
     <div id="resultEmpty" class="empty">Nessun calcolo ancora. Puoi provare subito con Mercato San Severino → Scherpenzeel.</div>
@@ -791,11 +1011,11 @@ renderProfiles();
     var coords = lat.toFixed(6)+", "+lon.toFixed(6);
     return '<div class="btn-row three">'+
       
-      '<button class="btn maps small" type="button" data-nav="google" data-lat="'+lat+'" data-lon="'+lon+'" data-label="'+esc(label)+'">Apri in Google Maps</button>'+
+      '<button class="btn maps small" type="button" data-nav="google" data-lat="'+lat+'" data-lon="'+lon+'" data-label="'+esc(label)+'">Percorso auto Google Maps (ricalcolato per auto, NON è navigazione camion)</button>'+
       '<button class="btn soft small" type="button" data-copy="'+esc(coords)+'">Copia coordinate</button>'+
       '</div>'+
       '<div class="direct-links">'+esc(prefix || "")+
-      ' <a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat+","+lon)+'">Link diretto Google Maps</a> · '+
+      ' <a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat+","+lon)+'">Link percorso auto Google Maps (NON è navigazione camion)</a> · '+
       
       (address ? ' · <button class="btn soft small" type="button" data-copy="'+esc(address)+'">Copia indirizzo</button>' : '')+
       '</div>';
@@ -854,7 +1074,7 @@ renderProfiles();
         navButtons(s.lat, s.lon, (s.locality || stopTitle(s)), s.address, "")+
         serviceButtons(s)+
         '<div class="direct-links">Alternativa 15 minuti prima: <span class="coords">'+s.altLat.toFixed(6)+", "+s.altLon.toFixed(6)+'</span> · km '+Math.round(s.altKm)+
-        ' <button class="btn soft small" type="button" data-nav="google" data-lat="'+s.altLat+'" data-lon="'+s.altLon+'" data-label="Alternativa sosta '+s.id+'">Google Maps alternativa</button>'+
+        ' <button class="btn soft small" type="button" data-nav="google" data-lat="'+s.altLat+'" data-lon="'+s.altLon+'" data-label="Alternativa sosta '+s.id+'">Percorso auto alternativo Google Maps (NON è navigazione camion)</button>'+
         ' <button class="btn soft small" type="button" data-copy="'+s.altLat.toFixed(6)+", "+s.altLon.toFixed(6)+'">Copia</button></div>'+
         '</div></div>';
     });
@@ -909,7 +1129,7 @@ renderProfiles();
     function openGoogleNav(lat, lon){
     var url = "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(lat+","+lon)+"&travelmode=driving";
     openGoogleUrl(url);
-    toast("Apro Google Maps nella stessa scheda…");
+    toast("Apro il percorso auto Google Maps (NON è navigazione camion)…");
   }
   async function copyText(text, msg){
     try{
@@ -1061,5 +1281,765 @@ renderProfiles();
   });
 })();
 </script>
+<!--V34-PLANNER-SCRIPT-START-->
+<script id="v34PlannerScript">
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[<>&"]/g,function(c){
+ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+function val(id){var e=$(id);return e?e.value:'';}
+function setVal(id,v){var e=$(id);if(e)e.value=(v==null?'':v);}
+function num(id,fallback){var v=parseFloat(String(val(id)).replace(',','.'));
+ return isFinite(v)?v:fallback;}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function status(id,msg,error){var e=$(id);if(!e)return;e.textContent=msg||'';
+ e.className='v34status'+(msg?' show':'')+(error?' error':'');}
+function fmtKm(km){return km.toLocaleString('it-IT',{maximumFractionDigits:0})+' km';}
+function fmtDur(min){min=Math.round(min);var h=Math.floor(min/60),m=min%60;
+ return h?h+' h '+String(m).padStart(2,'0')+' min':m+' min';}
+function haversine(lat1,lon1,lat2,lon2){var R=6371,p=Math.PI/180;
+ var a=Math.pow(Math.sin((lat2-lat1)*p/2),2)+
+ Math.cos(lat1*p)*Math.cos(lat2*p)*Math.pow(Math.sin((lon2-lon1)*p/2),2);
+ return 2*R*Math.asin(Math.sqrt(a));}
+function fetchTimeout(url,opts,ms){
+ if(typeof AbortController==='undefined')return fetch(url,opts);
+ var c=new AbortController();opts=opts||{};opts.signal=c.signal;
+ var t=setTimeout(function(){c.abort();},ms||25000);
+ return fetch(url,opts).then(function(r){clearTimeout(t);return r;},
+  function(e){clearTimeout(t);
+   if(e&&e.name==='AbortError')throw new Error('Tempo scaduto: servizio lento o rete assente. Riprova.');
+   throw e;});}
+function openExternal(url){
+ try{var b=window.AndroidBridge||(window.parent&&window.parent.AndroidBridge);
+  if(b&&b.openUrl){b.openUrl(url);return;}}catch(e){}
+ window.location.assign(url);}
+
+/* ---------- I) Tema: stessa chiave dell'app (cqcTheme) ---------- */
+function applyTheme(t){
+ if(t!=='light'&&t!=='dark')return;
+ document.documentElement.dataset.theme=t;
+ document.documentElement.style.colorScheme=t;
+ var m=document.querySelector('meta[name="theme-color"]');
+ if(m)m.setAttribute('content',t==='light'?'#f2f2f7':'#050f22');}
+function themeFromStorage(){
+ try{applyTheme(localStorage.getItem('cqcTheme')==='light'?'light':'dark');}
+ catch(e){applyTheme('dark');}}
+themeFromStorage();
+window.addEventListener('storage',function(e){
+ if(e.key==='cqcTheme')applyTheme(e.newValue);});
+window.addEventListener('message',function(e){
+ if(e.data&&e.data.type==='cqc-theme')applyTheme(e.data.theme);});
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden)themeFromStorage();});
+window.addEventListener('focus',themeFromStorage);
+
+/* ---------- A) Profilo camion completo persistente ---------- */
+var PROFILE_KEY='pct.truckProfile34';
+function truckProfile(){
+ var saved=lsGet(PROFILE_KEY,{});
+ return {
+  length:num('truckLength',16.5),width:num('truckWidth',2.55),
+  height:num('truckHeight',4),weight:num('truckWeight',40),
+  axles:num('truckAxles',5),
+  actual:parseFloat(String(val('v34ActualWeight')).replace(',','.'))||saved.actual||null,
+  axleLoad:parseFloat(String(val('v34AxleLoad')).replace(',','.'))||saved.axleLoad||null,
+  hazmat:val('v34Hazmat')==='yes',
+  euro:val('v34Euro')||saved.euro||'',tunnel:val('v34Tunnel')||saved.tunnel||'',
+  margin:num('v34HeightMargin',0.10)};}
+function saveProfile(){
+ var p=truckProfile();
+ lsSet(PROFILE_KEY,{length:p.length,width:p.width,height:p.height,
+  weight:p.weight,axles:p.axles,actual:p.actual,axleLoad:p.axleLoad,
+  hazmat:p.hazmat,euro:p.euro,tunnel:p.tunnel,margin:p.margin});
+ updateSummary();}
+function updateSummary(){
+ var p=truckProfile(),e=$('v34TruckSummary');if(!e)return;
+ var warn=[];
+ if(!(p.height>0&&p.height<=5))warn.push('altezza da verificare');
+ if(!(p.width>0&&p.width<=4))warn.push('larghezza da verificare');
+ if(!(p.length>0&&p.length<=30))warn.push('lunghezza da verificare');
+ if(!(p.weight>0&&p.weight<=60))warn.push('massa da verificare');
+ if(!p.axleLoad)warn.push('carico per asse non inserito: ORS non lo applicherà');
+ e.innerHTML='<b>Camion selezionato:</b> '+p.weight+' t massa autorizzata'+
+  (p.actual?' · '+p.actual+' t attuale':'')+' · H '+Number(p.height).toFixed(2)+
+  ' m (+'+Number(p.margin||0).toFixed(2)+' margine) · L '+p.length+' m · larghezza '+
+  p.width+' m · '+p.axles+' assi'+(p.axleLoad?' · asse max '+p.axleLoad+' t':'')+
+  (p.hazmat?' · ADR sì':' · ADR no')+(p.euro?' · '+esc(p.euro):'')+
+  '<br>Questi dati sono usati dal calcolo HGV openrouteservice. <b>Non</b> sono '+
+  'applicati al calcolo generico né a Google Maps (percorso auto).'+
+  (warn.length?'<br><b>Da controllare:</b> '+esc(warn.join('; '))+'.':'');
+ renderBans();}
+function restoreProfile(){
+ var s=lsGet(PROFILE_KEY,null);if(!s)return;
+ [['truckLength',s.length],['truckWidth',s.width],['truckHeight',s.height],
+  ['truckWeight',s.weight],['truckAxles',s.axles]].forEach(function(pair){
+   if(pair[1]!=null&&$(pair[0]))$(pair[0]).value=pair[1];});
+ setVal('v34ActualWeight',s.actual||'');setVal('v34AxleLoad',s.axleLoad||'');
+ setVal('v34Euro',s.euro||'');setVal('v34Tunnel',s.tunnel||'');
+ if(s.margin!=null)setVal('v34HeightMargin',s.margin);
+ setVal('v34Hazmat',s.hazmat?'yes':'no');}
+
+/* ---------- D) Checklist + divieti ---------- */
+var CHECK_ITEMS=[
+ ['doc','<b>Documenti:</b> patente, CQC, carta tachigrafo, libretto, assicurazione, CMR/documenti di trasporto.'],
+ ['ban','<b>Divieti circolazione:</b> calendario Italia e Paesi attraversati all\u2019ora stimata di passaggio, soste incluse.'],
+ ['height','<b>Altezze e ponti:</b> altezza reale con carico, sottopassi e ultimi chilometri verificati, non solo il percorso calcolato.'],
+ ['weight','<b>Masse:</b> massa totale e carico per asse entro i limiti, carico fissato e bilanciato.'],
+ ['adr','<b>ADR (se applicabile):</b> classe, pannelli/etichette, codice galleria, trafori e divieti ADR sul percorso.'],
+ ['ztl','<b>ZTL/LEZ destinazione:</b> permessi, finestre carico/scarico, registrazione targa del Comune di arrivo e partenza.'],
+ ['rest','<b>Riposi e pause:</b> finestra pausa 45\u2032 e riposo giornaliero pianificati con area di sosta e alternativa.'],
+ ['stop','<b>Sosta:</b> area/trattoria con piazzale camion verificato o chiamata fatta, soprattutto per la notte.']];
+function renderChecklist(){
+ var box=$('v34Checklist');if(!box)return;
+ var saved=lsGet('pct.checklist34',{});
+ box.innerHTML=CHECK_ITEMS.map(function(it){
+  var done=!!saved[it[0]];
+  return '<li class="'+(done?'done':'')+'"><label>'+
+   '<input type="checkbox" data-v34check="'+it[0]+'"'+(done?' checked':'')+'>'+
+   '<span>'+it[1]+'</span></label></li>';}).join('');
+ box.querySelectorAll('[data-v34check]').forEach(function(cb){
+  cb.addEventListener('change',function(){
+   var s=lsGet('pct.checklist34',{});s[cb.getAttribute('data-v34check')]=cb.checked;
+   lsSet('pct.checklist34',s);renderChecklist();});});}
+function easterMonday(y){
+ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,
+ f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
+ var h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+ l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+ var month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+ var dt=new Date(y,month-1,day);dt.setDate(dt.getDate()+1);return dt;}
+var HOLIDAY_NAMES={'1-1':'Capodanno','1-6':'Epifania','4-25':'Liberazione',
+ '5-1':'Festa del Lavoro','6-2':'Festa della Repubblica','8-15':'Ferragosto',
+ '11-1':'Ognissanti','12-8':'Immacolata','12-25':'Natale','12-26':'Santo Stefano'};
+function holidayName(d){
+ var md=(d.getMonth()+1)+'-'+d.getDate();
+ if(HOLIDAY_NAMES[md])return HOLIDAY_NAMES[md];
+ var em=easterMonday(d.getFullYear());
+ if(d.getFullYear()===em.getFullYear()&&d.getMonth()===em.getMonth()&&
+    d.getDate()===em.getDate())return 'Luned\u00ec dell\u2019Angelo';
+ return null;}
+function banWindow(d){var m=d.getMonth()+1;
+ return {start:(m>=6&&m<=9)?7:9,end:22};}
+function nextBans(from,count){
+ var out=[],d=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+ for(var i=0;i<370&&out.length<count;i++){
+  var hol=holidayName(d);
+  if(d.getDay()===0||hol){
+   var w=banWindow(d);
+   out.push({date:new Date(d),label:hol||'Domenica',start:w.start,end:w.end});}
+  d.setDate(d.getDate()+1);}
+ return out;}
+function renderBans(){
+ var e=$('v34BanBox');if(!e)return;
+ var p=truckProfile();
+ if(Math.max(p.weight,p.actual||0)<=7.5){
+  e.innerHTML='<b>Calendario &gt;7,5 t:</b> con la massa indicata (\u22647,5 t) il '+
+   'divieto generale non si applica. Restano divieti locali, ADR e ordinanze da verificare.';
+  return;}
+ var html='<b>Prossimi divieti noti (Italia, &gt;7,5 t, strade extraurbane):</b><ul>';
+ nextBans(new Date(),6).forEach(function(b){
+  html+='<li>'+esc(b.date.toLocaleDateString('it-IT',
+   {weekday:'long',day:'numeric',month:'long',year:'numeric'}))+
+   ' — '+esc(b.label)+', fascia tipica '+b.start+':00–'+b.end+':00</li>';});
+ html+='</ul>';
+ var raw=val('departureAt')||val('arrivalAt');
+ if(raw){
+  var d=new Date(raw);
+  if(isFinite(d.getTime())){
+   var w=banWindow(d),hour=d.getHours()+d.getMinutes()/60;
+   var isBan=d.getDay()===0||!!holidayName(d);
+   var when=d.toLocaleString('it-IT',{weekday:'long',day:'numeric',month:'long',
+    hour:'2-digit',minute:'2-digit'});
+   if(isBan&&hour>=w.start&&hour<w.end)
+    html+='<b>Attenzione:</b> '+esc(when)+' cade nella fascia tipica di divieto '+
+     w.start+':00–22:00 per &gt;7,5 t, salvo deroghe da verificare sul decreto MIT.';
+   else if(isBan)
+    html+='<b>Nota:</b> '+esc(when)+' \u00e8 domenica/festivo ma fuori dalla fascia '+
+     'tipica '+w.start+':00–22:00. Verifica deroghe, rientro in sede e divieti locali.';
+   else if(d.getMonth()+1>=6&&d.getMonth()+1<=9&&(d.getDay()===5||d.getDay()===6))
+    html+='<b>Nota:</b> '+esc(when)+' \u00e8 venerd\u00ec/sabato estivo: il decreto MIT '+
+     'pu\u00f2 prevedere divieti aggiuntivi, verifica la data esatta.';
+   else
+    html+='<b>Controllo:</b> per '+esc(when)+' non risulta il divieto generale '+
+     'domenicale/festivo. Restano divieti locali, ZTL/LEZ, ADR e ordinanze.';}}
+ e.innerHTML=html;}
+
+/* ---------- Geocoding / posizione ---------- */
+function parseCoords(text){
+ var m=String(text||'').trim().match(/^(-?\d+(?:[.,]\d+)?)\s*,\s*(-?\d+(?:[.,]\d+)?)$/);
+ if(!m)return null;
+ var lat=parseFloat(m[1].replace(',','.')),lon=parseFloat(m[2].replace(',','.'));
+ if(Math.abs(lat)>90||Math.abs(lon)>180)return null;
+ return {lat:lat,lon:lon,label:lat+', '+lon};}
+function geocode(text){
+ var direct=parseCoords(text);if(direct)return Promise.resolve(direct);
+ return fetchTimeout('https://nominatim.openstreetmap.org/search?format=jsonv2'+
+  '&limit=1&addressdetails=1&accept-language=it&q='+encodeURIComponent(text),
+  {headers:{'Accept':'application/json'}},20000).then(function(res){
+  if(!res.ok)throw new Error('Ricerca localit\u00e0 non riuscita ('+res.status+').');
+  return res.json();}).then(function(data){
+  if(!data.length)throw new Error('Localit\u00e0 non trovata: \u201c'+text+
+   '\u201d. Aggiungi citt\u00e0 e Paese, oppure coordinate.');
+  return {lat:parseFloat(data[0].lat),lon:parseFloat(data[0].lon),
+   label:data[0].display_name||text};});}
+function getPosition(){
+ return new Promise(function(resolve,reject){
+  if(!navigator.geolocation){
+   reject(new Error('Geolocalizzazione non disponibile: inserisci il punto a mano.'));
+   return;}
+  navigator.geolocation.getCurrentPosition(function(pos){
+   resolve({lat:pos.coords.latitude,lon:pos.coords.longitude,
+    accuracy:pos.coords.accuracy});},
+  function(err){
+   reject(new Error(err&&err.code===1?
+    'Permesso posizione negato: inserisci il punto a mano.':
+    'Posizione non rilevata: inserisci il punto a mano.'));},
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000});});}
+
+/* ---------- B) ORS HGV ---------- */
+var orsRoute=null;
+function buildOrsBody(origin,destination,p){
+ var weight=Math.max(p.weight,p.actual||0);
+ var restrictions={length:p.length,width:p.width,
+  height:Math.round((p.height+(p.margin||0))*100)/100,
+  weight:weight,hazmat:!!p.hazmat};
+ if(p.axleLoad)restrictions.axleload=p.axleLoad;
+ return {coordinates:[[origin.lon,origin.lat],[destination.lon,destination.lat]],
+  instructions:true,language:'it',
+  options:{vehicle_type:'hgv',profile_params:{restrictions:restrictions}}};}
+function orsRequest(key,body){
+ var urls=['https://api.openrouteservice.org/v2/directions/driving-hgv/geojson',
+           'https://api.heigit.org/openrouteservice/v2/directions/driving-hgv/geojson'];
+ var attempt=function(i){
+  return fetchTimeout(urls[i],{method:'POST',
+   headers:{'Authorization':key,'Content-Type':'application/json',
+    'Accept':'application/geo+json, application/json'},
+   body:JSON.stringify(body)},30000).then(function(res){
+   return res.json().catch(function(){return null;}).then(function(data){
+    if(res.ok&&data&&data.features&&data.features.length)return data;
+    if(res.status===401||res.status===403)
+     throw new Error('Chiave openrouteservice non accettata ('+res.status+
+      '). Controlla la chiave nel campo impostazioni.');
+    if(res.status===429)
+     throw new Error('Quota openrouteservice esaurita o troppe richieste (429). '+
+      'Attendi o controlla i limiti del tuo account gratuito.');
+    var msg=(data&&data.error&&(data.error.message||data.error))||
+     ('openrouteservice ha risposto '+res.status);
+    if((res.status===404||res.status===405)&&i+1<urls.length)return attempt(i+1);
+    throw new Error(String(msg));});},
+  function(e){
+   if(i+1<urls.length&&!/Chiave|Quota/.test(e.message))return attempt(i+1);
+   throw new Error('Rete non raggiungibile per openrouteservice: controlla la '+
+    'connessione e riprova. ('+(e&&e.message?e.message:e)+')');});};
+ return attempt(0);}
+function routeSvg(coords){
+ if(!coords||coords.length<2)return '';
+ var step=Math.max(1,Math.floor(coords.length/500)),pts=[];
+ for(var i=0;i<coords.length;i+=step)pts.push(coords[i]);
+ pts.push(coords[coords.length-1]);
+ var lats=pts.map(function(p){return p[1];}),lons=pts.map(function(p){return p[0];});
+ var minLat=Math.min.apply(null,lats),maxLat=Math.max.apply(null,lats),
+     minLon=Math.min.apply(null,lons),maxLon=Math.max.apply(null,lons);
+ var xs=Math.cos((minLat+maxLat)/2*Math.PI/180)||1,W=1000,H=360,pad=45;
+ var scale=Math.min((W-pad*2)/Math.max(.01,(maxLon-minLon)*xs),
+                    (H-pad*2)/Math.max(.01,maxLat-minLat));
+ function xy(p){return [pad+(p[0]-minLon)*xs*scale,H-pad-(p[1]-minLat)*scale];}
+ var line=pts.map(function(p){var q=xy(p);
+  return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ');
+ var o=xy(pts[0]),d=xy(pts[pts.length-1]);
+ return '<svg class="v34svg" viewBox="0 0 1000 360" role="img" '+
+  'aria-label="Schema percorso HGV"><polyline points="'+line+'" fill="none" '+
+  'stroke="#ffb43c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'+
+  '<circle cx="'+o[0]+'" cy="'+o[1]+'" r="14" fill="#248a3d" stroke="#fff" stroke-width="4"/>'+
+  '<circle cx="'+d[0]+'" cy="'+d[1]+'" r="14" fill="#d70015" stroke="#fff" stroke-width="4"/></svg>'+
+  '<p class="small">Schema non in scala stradale. Per guidare usa le istruzioni da fermo '+
+  'o un navigatore camion con lo stesso profilo.</p>';}
+function calculateOrs(){
+ var key=val('v34OrsKey').trim();
+ var originText=val('origin').trim(),destText=val('destination').trim();
+ if(!originText||!destText){
+  status('v34OrsStatus','Inserisci e verifica partenza e destinazione nel riquadro '+
+   '\u201cViaggio\u201d qui sopra: senza entrambe il percorso non si calcola.',true);return;}
+ if(!key){
+  status('v34OrsStatus','Per il percorso HGV serve la tua chiave gratuita '+
+   'openrouteservice: incollala nel campo qui sopra e salvala. Senza chiave resta '+
+   'solo il calcolo generico, che non evita divieti camion.',true);return;}
+ lsSet('pct.orsKey34',key);
+ var btn=$('v34OrsCalc');btn.disabled=true;
+ status('v34OrsStatus','Cerco partenza e destinazione (Nominatim)\u2026');
+ Promise.all([geocode(originText),geocode(destText)]).then(function(pts){
+  var origin=pts[0],destination=pts[1],p=truckProfile();
+  var body=buildOrsBody(origin,destination,p);
+  status('v34OrsStatus','Calcolo percorso HGV con massa '+
+   body.options.profile_params.restrictions.weight+' t, altezza '+
+   body.options.profile_params.restrictions.height+' m, lunghezza '+p.length+' m\u2026');
+  return orsRequest(key,body).then(function(data){
+   var f=data.features[0],props=f.properties||{},summary=props.summary||{};
+   var distanceKm=(summary.distance||0)/1000;      /* ORS: metri di default */
+   var durationMin=(summary.duration||0)/60;
+   var steps=[];
+   (props.segments||[]).forEach(function(seg){
+    (seg.steps||[]).forEach(function(st){steps.push(st);});});
+   var warnings=props.warnings||[];
+   orsRoute={origin:origin,destination:destination,
+    coords:f.geometry.coordinates,distanceKm:distanceKm,
+    durationMin:durationMin,profile:p,steps:steps};
+   $('v34OrsGpx').disabled=false;
+   var warnHtml=warnings.length?'<div class="alert"><strong>Avvisi openrouteservice</strong>'+
+    warnings.map(function(w){return esc(w.message||w);}).join('<br>')+'</div>':'';
+   var adrHtml=p.hazmat?'<div class="alert"><strong>ADR</strong>ORS ha usato solo '+
+    'hazmat s\u00ec/no, senza categorie galleria B\u2013E'+
+    (p.tunnel?' (codice indicato: '+esc(p.tunnel)+')':'')+
+    '. Verifica trafori e divieti ADR sul percorso.</div>':'';
+   $('v34OrsResult').innerHTML='<div class="summary">'+
+    '<div class="metric"><span>Distanza HGV</span><strong>'+fmtKm(distanceKm)+
+    '</strong><small>openrouteservice / OSM</small></div>'+
+    '<div class="metric"><span>Tempo stimato</span><strong>'+fmtDur(durationMin)+
+    '</strong><small>senza traffico live</small></div>'+
+    '<div class="metric"><span>Veicolo usato</span><strong>'+
+    body.options.profile_params.restrictions.weight+' t \u00b7 H '+
+    body.options.profile_params.restrictions.height+' m</strong><small>L '+p.length+
+    ' m \u00b7 largh. '+p.width+' m \u00b7 '+p.axles+' assi'+
+    (p.axleLoad?' \u00b7 asse '+p.axleLoad+' t':' \u00b7 asse non inserito')+'</small></div>'+
+    '<div class="metric"><span>Pause 45 min</span><strong>'+
+    Math.max(0,Math.floor(durationMin/270))+' circa</strong>'+
+    '<small>se parti senza guida gi\u00e0 svolta; verifica tachigrafo</small></div></div>'+
+    '<p class="small">Punti usati: <b>'+esc(origin.label)+'</b> \u2192 <b>'+
+    esc(destination.label)+'</b>. Se non sono i punti giusti, correggi i campi e ricalcola.</p>'+
+    warnHtml+adrHtml+routeSvg(f.geometry.coordinates)+
+    '<div class="alert"><strong>Verifica prima di partire</strong>Percorso HGV '+
+    'calcolato con i dati OSM disponibili ora. Un divieto o ponte basso non mappato '+
+    'non viene evitato. Controlla divieti calendario, ZTL/LEZ, ordinanze, tunnel e '+
+    'ultimi chilometri: segnaletica e permessi prevalgono sempre.</div>'+
+    (steps.length?'<h3>Istruzioni percorso HGV</h3><ol class="v34steps">'+
+     steps.slice(0,120).map(function(st){
+      return '<li>'+esc(st.instruction||'')+(st.distance?
+       ' <span class="meta">('+(st.distance>=1000?
+        (st.distance/1000).toFixed(1)+' km':Math.round(st.distance)+' m')+')</span>':'')+
+       '</li>';}).join('')+'</ol>'+
+     (steps.length>120?'<p class="small">Mostrate le prime 120 istruzioni di '+
+      steps.length+'.</p>':''):'');
+   status('v34OrsStatus','Percorso HGV calcolato: '+fmtKm(distanceKm)+
+    '. Controlla checklist e divieti prima di partire.');});})
+ .catch(function(e){
+  status('v34OrsStatus',e&&e.message?e.message:
+   'Calcolo HGV non riuscito. Controlla chiave, connessione e localit\u00e0.',true);})
+ .then(function(){btn.disabled=false;});}
+
+/* ---------- E) Trattorie / aree pausa via Overpass ---------- */
+function overpassQuery(kind,lat,lon,r){
+ var around='(around:'+r+','+lat+','+lon+');';
+ if(kind==='food')return '[out:json][timeout:25];('+
+  'node["amenity"~"restaurant|fast_food"]'+around+
+  'way["amenity"~"restaurant|fast_food"]'+around+
+  ');out center tags 60;';
+ return '[out:json][timeout:25];('+
+  'node["amenity"="parking"]["hgv"~"yes|designated|permissive"]'+around+
+  'way["amenity"="parking"]["hgv"~"yes|designated|permissive"]'+around+
+  'node["highway"~"services|rest_area"]'+around+
+  'way["highway"~"services|rest_area"]'+around+
+  'node["amenity"="parking"]["hgv"]'+around+
+  ');out center tags 60;';}
+function poiCenter(which){
+ if(which==='position'){
+  status('v34StopsStatus','Rilevo la posizione del dispositivo\u2026');
+  return getPosition();}
+ if(which==='route'){
+  if(!orsRoute||!orsRoute.coords||orsRoute.coords.length<2)
+   return Promise.reject(new Error(
+    'Prima calcola il percorso HGV qui sopra: la ricerca \u201ca met\u00e0 percorso\u201d '+
+    'usa quel tracciato.'));
+  var c=orsRoute.coords[Math.floor(orsRoute.coords.length/2)];
+  return Promise.resolve({lat:c[1],lon:c[0],label:'met\u00e0 percorso HGV'});}
+ var place=val(which==='destination'?'destination':'origin').trim();
+ if(!place)return Promise.reject(new Error(
+  'Inserisci prima '+(which==='destination'?'la destinazione':'la partenza')+
+  ' nel riquadro Viaggio.'));
+ status('v34StopsStatus','Localizzo il punto di ricerca (Nominatim)\u2026');
+ return geocode(place);}
+function searchPoi(kind,which){
+ var radius=parseInt(val('v34StopsRadius'),10)||10000;
+ poiCenter(which).then(function(center){
+  status('v34StopsStatus','Cerco in OpenStreetMap (Overpass) entro '+
+   (radius/1000)+' km\u2026');
+  return fetchTimeout('https://overpass-api.de/api/interpreter',
+   {method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+    body:'data='+encodeURIComponent(
+     overpassQuery(kind,center.lat,center.lon,radius))},35000)
+  .then(function(res){
+   if(res.status===429)throw new Error(
+    'Overpass ha troppe richieste (429): attendi un minuto e riprova.');
+   if(res.status===504)throw new Error(
+    'Overpass in timeout (504): riduci il raggio o riprova tra poco.');
+   if(!res.ok)throw new Error('Ricerca OpenStreetMap non riuscita ('+res.status+').');
+   return res.json();})
+  .then(function(data){
+   var items=(data.elements||[]).map(function(e){
+    var la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);
+    return {lat:la,lon:lo,tags:e.tags||{},
+     dist:(la&&lo)?haversine(center.lat,center.lon,la,lo):999};})
+   .filter(function(x){return x.lat&&x.lon;})
+   .sort(function(a,b){return a.dist-b.dist;}).slice(0,20);
+   if(!items.length){
+    $('v34StopsResult').innerHTML='<div class="empty">Nessun risultato mappato in '+
+     'OpenStreetMap entro '+(radius/1000)+' km. Non significa che non esista: '+
+     'allarga il raggio o verifica sul posto, controllando piazzale e accesso.</div>';
+    status('v34StopsStatus','Nessun risultato OSM entro '+(radius/1000)+' km.');
+    return;}
+   $('v34StopsResult').innerHTML=items.map(function(x){
+    var t=x.tags;
+    var name=t.name||t.operator||(kind==='food'?'Ristorante / fast food OSM':
+     'Area di sosta / parcheggio OSM');
+    var facts=[x.dist.toFixed(1)+' km in linea d\u2019aria'];
+    if(t.amenity)facts.push('tipo: '+t.amenity);
+    if(t.highway)facts.push('tipo: '+t.highway);
+    facts.push('HGV: '+(t.hgv||'non indicato'));
+    if(t['capacity:hgv'])facts.push('posti HGV indicati: '+t['capacity:hgv']);
+    if(t.capacity)facts.push('capacit\u00e0 indicata: '+t.capacity);
+    facts.push('doccia: '+(t.shower||'non indicata'));
+    facts.push('WC: '+(t.toilets||'non indicati'));
+    if(t.opening_hours)facts.push('orari: '+t.opening_hours);
+    if(t.fee)facts.push('pagamento: '+t.fee);
+    if(t.lit)facts.push('illuminazione: '+t.lit);
+    if(t.phone||t['contact:phone'])facts.push('tel: '+(t.phone||t['contact:phone']));
+    var g='https://www.google.com/maps/dir/?api=1&destination='+
+     encodeURIComponent(x.lat+','+x.lon)+'&travelmode=driving';
+    var osm='https://www.openstreetmap.org/?mlat='+x.lat+'&mlon='+x.lon+
+     '#map=16/'+x.lat+'/'+x.lon;
+    return '<div class="v34poi"><h4>'+esc(name)+'</h4><div>'+
+     esc(facts.join(' \u00b7 '))+'</div>'+
+     '<div class="coords">'+x.lat.toFixed(6)+', '+x.lon.toFixed(6)+'</div>'+
+     '<div class="btn-row">'+
+     '<button class="btn soft small" type="button" data-v34map="'+esc(g)+'">'+
+     'Percorso auto Google Maps (ricalcolato per auto, NON \u00e8 navigazione camion)</button>'+
+     '<a class="btn soft small" href="'+esc(osm)+'" target="_blank" rel="noopener">'+
+     'Vedi su OpenStreetMap</a></div></div>';}).join('');
+   $('v34StopsResult').querySelectorAll('[data-v34map]').forEach(function(b){
+    b.addEventListener('click',function(){
+     openExternal(b.getAttribute('data-v34map'));});});
+   status('v34StopsStatus','Trovati '+items.length+' risultati OSM. Distanza in '+
+    'linea d\u2019aria: deviazione reale, accesso camion, posto e servizi da verificare.');});})
+ .catch(function(e){
+  status('v34StopsStatus',e&&e.message?e.message:'Ricerca non riuscita.',true);});}
+
+/* ---------- F) Finestre pausa 561/2006 ---------- */
+function parseDuration(v){
+ var m=String(v||'').trim().match(/^(\d{1,3})[:hH](\d{2})$/);
+ if(!m)return null;
+ var h=parseInt(m[1],10),min=parseInt(m[2],10);
+ if(min>59)return null;
+ return h*60+min;}
+function pauseCalc(startDate,blockMin,dayMin,splitMin){
+ var blockLeft=Math.max(0,270-blockMin);
+ var dayLeft9=Math.max(0,540-dayMin),dayLeft10=Math.max(0,600-dayMin);
+ var breakBy=new Date(startDate.getTime()+blockLeft*60000);
+ var dayEnd9=new Date(startDate.getTime()+dayLeft9*60000);
+ var dayEnd10=new Date(startDate.getTime()+dayLeft10*60000);
+ return {blockLeft:blockLeft,dayLeft9:dayLeft9,dayLeft10:dayLeft10,
+  breakBy:breakBy,dayEnd9:dayEnd9,dayEnd10:dayEnd10,splitMin:splitMin||0};}
+function fmtClock(d){return d.toLocaleString('it-IT',
+ {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function runPauseCalc(){
+ var raw=val('v34PauseStart');
+ var start=raw?new Date(raw):new Date();
+ if(!isFinite(start.getTime())){
+  status('v34PauseStatus','Imposta un\u2019ora di partenza valida.',true);return;}
+ var block=parseDuration(val('v34PauseBlock')||'0:00');
+ var day=parseDuration(val('v34PauseDay')||'0:00');
+ if(block===null||day===null){
+  status('v34PauseStatus','Usa il formato hh:mm per la guida gi\u00e0 fatta, '+
+   'ad esempio 01:20.',true);return;}
+ var split=parseInt(val('v34PauseSplit'),10)||0;
+ var r=pauseCalc(start,block,day,split);
+ var breakTxt;
+ if(split>=45)breakTxt='hai indicato una pausa completa di 45 minuti gi\u00e0 fatta: '+
+  'il blocco riparte da zero (verifica che \u201cguida dall\u2019ultima pausa\u201d sia azzerata).';
+ else if(split===15)breakTxt='hai gi\u00e0 fatto la prima parte da 15 minuti: restano '+
+  '<b>30 minuti</b> di pausa da fare entro le 4 h 30 di guida del blocco, cio\u00e8 '+
+  'entro le <b>'+fmtClock(r.breakBy)+'</b> se guidi in modo continuativo.';
+ else breakTxt='prossima pausa di <b>45 minuti</b> entro le <b>'+fmtClock(r.breakBy)+
+  '</b> (tra '+fmtDur(r.blockLeft)+' di guida continuativa), oppure frazionata '+
+  '15 + 30 minuti in quest\u2019ordine entro lo stesso limite.';
+ $('v34PauseResult').innerHTML=
+  '<b>Prossima pausa:</b> '+breakTxt+'<br>'+
+  '<b>Fine giornata (9 h):</b> restano '+fmtDur(r.dayLeft9)+' di guida oggi; '+
+  'guidando in modo continuativo (pause escluse) arrivi al limite verso le <b>'+
+  fmtClock(r.dayEnd9)+'</b>, poi riposo giornaliero.<br>'+
+  '<b>Eccezione 10 h:</b> solo al massimo due volte a settimana; resterebbero '+
+  fmtDur(r.dayLeft10)+' (limite verso le '+fmtClock(r.dayEnd10)+').<br>'+
+  '<span class="small">Assunzioni dichiarate: dati inseriti da te, non lettura del '+
+  'tachigrafo; guida continuativa dall\u2019ora indicata, senza altri lavori, pause o '+
+  'riposi non inseriti; limiti settimanali/bisettimanali e riposi non calcolati qui. '+
+  'In caso di differenza comanda il tachigrafo.</span>';
+ status('v34PauseStatus','Finestre calcolate sui dati inseriti. Verifica sul tachigrafo.');}
+
+/* ---------- G/H) Foto, parser testo, conferma ---------- */
+function cleanLine(s){return String(s||'').replace(/\s+/g,' ').trim();}
+function extractCmr(text){
+ var lines=String(text||'').split(/\n+/).map(cleanLine).filter(Boolean);
+ var labels=[/luogo di consegna/i,/destinazione/i,/consignee/i,/destinatario/i,
+  /place of delivery/i,/delivery/i,/scarico/i];
+ var candidate='';
+ for(var i=0;i<lines.length&&!candidate;i++){
+  if(labels.some(function(r){return r.test(lines[i]);})){
+   var after=lines[i].replace(
+    /^.*?(luogo di consegna|destinazione|consignee|destinatario|place of delivery|delivery|scarico)\s*[:\-]?\s*/i,'').trim();
+   var parts=[];
+   if(after.length>3)parts.push(after);
+   for(var j=i+1;j<Math.min(lines.length,i+4);j++){
+    if(/mittente|sender|caricatore|trasportatore|carrier|firma|signature/i.test(lines[j]))break;
+    parts.push(lines[j]);}
+   candidate=parts.join(', ');}}
+ if(!candidate){
+  var cap=lines.filter(function(l){
+   return /\b\d{5}\b/.test(l)&&/[A-Za-z\u00c0-\u00ff]{3,}/.test(l);});
+  if(cap.length)candidate=cap[cap.length-1];}
+ return cleanLine(candidate).replace(/^[,;:\-]+|[,;:\-]+$/g,'');}
+function normDuration(h,m){h=parseInt(h,10);m=parseInt(m,10);
+ if(!isFinite(h)||!isFinite(m)||m>59)return '';
+ return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+function durationNear(lines,patterns,exclude){
+ for(var i=0;i<lines.length;i++){
+  var line=lines[i];
+  if(exclude&&exclude.test(line))continue;
+  if(patterns.some(function(r){return r.test(line);})){
+   var m=line.match(/(\d{1,3})\s*[:hH]\s*(\d{2})/)||
+         ((lines[i+1]||'').match(/(\d{1,3})\s*[:hH]\s*(\d{2})/));
+   if(m)return normDuration(m[1],m[2]);}}
+ return '';}
+function parseTacho(text){
+ var lines=String(text||'').split(/\n+/);
+ var found={
+  driveBlock:durationNear(lines,[/dall.?ultima pausa/i,/blocco.*guida/i,/guida.*pausa/i]),
+  driveWeek:durationNear(lines,[/guida.*settiman/i,/weekly.*driv/i,/settimana/i]),
+  driveDay:durationNear(lines,[/guida.*giorn/i,/daily.*driv/i,/tempo di guida/i],
+   /settiman|ultima pausa/i),
+  breakTime:durationNear(lines,[/^\s*(pausa|break)\b/i,/ultima pausa fatta/i],
+   /dall.?ultima pausa|guida/i),
+  rest:durationNear(lines,[/riposo/i,/daily.*rest/i])};
+ var when=String(text||'').match(
+  /\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}(?:\s+\d{1,2}:\d{2})?\b/);
+ found.when=when?when[0]:'';
+ return found;}
+function photoToText(file,statusId,previewId,rawId){
+ /* Anteprima locale; nessun upload. OCR solo se il browser lo espone
+    (TextDetector): nessun motore scaricato da rete, nessuna lettura finta. */
+ if(!file)return Promise.resolve('');
+ var preview=$(previewId);
+ if(preview){preview.src=URL.createObjectURL(file);preview.style.display='block';}
+ if(typeof window.TextDetector==='undefined'||typeof createImageBitmap==='undefined'){
+  status(statusId,'Foto caricata in anteprima sul dispositivo. La lettura '+
+   'automatica del testo non \u00e8 disponibile in questa WebView: leggi la foto e '+
+   'compila i campi a mano, oppure incolla il testo nel riquadro e analizzalo. '+
+   'Nessuna foto \u00e8 stata caricata in rete.',true);
+  return Promise.resolve('');}
+ status(statusId,'Leggo il testo della foto sul dispositivo\u2026');
+ return createImageBitmap(file).then(function(bmp){
+  return new window.TextDetector().detect(bmp);}).then(function(blocks){
+  var text=(blocks||[]).map(function(b){return b.rawValue||'';}).join('\n');
+  if(!text.trim())throw new Error('Testo non leggibile nella foto.');
+  setVal(rawId,text);
+  status(statusId,'Testo letto sul dispositivo: controlla i campi proposti e '+
+   'correggi prima di confermare.');
+  return text;}).catch(function(e){
+  status(statusId,'Lettura automatica non riuscita ('+
+   (e&&e.message?e.message:e)+'): compila i campi a mano o incolla il testo.',true);
+  return '';});}
+function applyCmrText(text){
+ var candidate=extractCmr(text);
+ if(candidate)setVal('v34CmrDestination',candidate);
+ var cb=$('v34CmrConfirm');if(cb)cb.checked=false;
+ status('v34CmrStatus',candidate?
+  'Destinazione proposta: verifica indirizzo, CAP e citt\u00e0, poi conferma.':
+  'Destinazione non riconosciuta con sicurezza: scrivila nel campo leggendo il foglio.',
+  !candidate);
+ return candidate;}
+function applyTachoText(text){
+ var f=parseTacho(text);
+ if(f.driveDay)setVal('v34TachoDriveDay',f.driveDay);
+ if(f.driveBlock)setVal('v34TachoDriveBlock',f.driveBlock);
+ if(f.driveWeek)setVal('v34TachoDriveWeek',f.driveWeek);
+ if(f.breakTime)setVal('v34TachoBreak',f.breakTime);
+ if(f.rest)setVal('v34TachoRest',f.rest);
+ if(f.when)setVal('v34TachoWhen',f.when);
+ var cb=$('v34TachoConfirm');if(cb)cb.checked=false;
+ var any=Object.keys(f).some(function(k){return f[k];});
+ status('v34TachoStatus',any?
+  'Dati proposti: verifica ogni tempo sullo scontrino e correggi prima di confermare.':
+  'Tempi non riconosciuti con sicurezza: inseriscili a mano nei campi qui sopra.',!any);
+ return f;}
+function renderTachoSaved(){
+ var box=$('v34TachoSaved');if(!box)return;
+ var list=lsGet('pct.tacho34',[]);
+ if(!list.length){
+  box.innerHTML='<p class="small">Nessun dato cronotachigrafo confermato e '+
+   'salvato su questo dispositivo.</p>';return;}
+ box.innerHTML='<h3>Dati confermati salvati</h3>'+list.slice(0,8).map(function(x,i){
+  return '<div class="v34saved"><b>'+
+   esc(new Date(x.savedAt).toLocaleString('it-IT'))+'</b>'+
+   (x.when?' \u00b7 stampa '+esc(x.when):'')+'<br>Guida giorno '+(x.driveDay||'\u2014')+
+   ' \u00b7 dall\u2019ultima pausa '+(x.driveBlock||'\u2014')+' \u00b7 settimana '+
+   (x.driveWeek||'\u2014')+' \u00b7 pausa '+(x.breakTime||'\u2014')+' \u00b7 riposo '+
+   (x.rest||'\u2014')+'<br><button class="btn soft small" type="button" '+
+   'data-v34tachodel="'+i+'">Elimina</button></div>';}).join('');
+ box.querySelectorAll('[data-v34tachodel]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var arr=lsGet('pct.tacho34',[]);
+   arr.splice(+b.getAttribute('data-v34tachodel'),1);
+   lsSet('pct.tacho34',arr);renderTachoSaved();});});}
+
+/* ---------- Collegamenti UI ---------- */
+function init(){
+ if(!$('v34Host'))return;
+ restoreProfile();
+ setVal('v34OrsKey',lsGet('pct.orsKey34',''));
+ var weightLabel=document.querySelector('label[for="truckWeight"]');
+ if(weightLabel)weightLabel.textContent='Massa massima autorizzata (t)';
+ ['truckLength','truckWidth','truckHeight','truckWeight','truckAxles',
+  'v34ActualWeight','v34AxleLoad','v34Euro','v34Tunnel','v34HeightMargin',
+  'v34Hazmat'].forEach(function(id){
+   var e=$(id);if(e){e.addEventListener('input',saveProfile);
+    e.addEventListener('change',saveProfile);}});
+ document.querySelectorAll('.profileBtns button').forEach(function(b){
+  b.addEventListener('click',function(){setTimeout(saveProfile,30);});});
+ ['departureAt','arrivalAt'].forEach(function(id){
+  var e=$(id);if(e)e.addEventListener('change',renderBans);});
+ $('v34OrsKeySave').addEventListener('click',function(){
+  lsSet('pct.orsKey34',val('v34OrsKey').trim());
+  status('v34OrsStatus',val('v34OrsKey').trim()?
+   'Chiave salvata solo su questo dispositivo.':
+   'Campo chiave vuoto: niente da salvare.',!val('v34OrsKey').trim());});
+ $('v34OrsKeyClear').addEventListener('click',function(){
+  setVal('v34OrsKey','');lsSet('pct.orsKey34','');
+  status('v34OrsStatus','Chiave cancellata da questo dispositivo.');});
+ $('v34OrsCalc').addEventListener('click',calculateOrs);
+ $('v34OrsGpx').addEventListener('click',function(){
+  if(!orsRoute)return;
+  var pts=orsRoute.coords.map(function(c){
+   return '<trkpt lat="'+c[1]+'" lon="'+c[0]+'"></trkpt>';}).join('');
+  var gpx='<?xml version="1.0" encoding="UTF-8"?>'+
+   '<gpx version="1.1" creator="Quiz CQC Merci" '+
+   'xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Percorso HGV '+
+   'openrouteservice</name><trkseg>'+pts+'</trkseg></trk></gpx>';
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));
+  a.download='percorso-hgv.gpx';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
+ renderChecklist();renderBans();updateSummary();
+ $('v34CheckReset').addEventListener('click',function(){
+  lsSet('pct.checklist34',{});renderChecklist();});
+ $('v34BanRefresh').addEventListener('click',renderBans);
+ document.querySelectorAll('[data-v34poi]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var parts=b.getAttribute('data-v34poi').split('-');
+   searchPoi(parts[0],parts[1]);});});
+ /* CMR */
+ ['v34CmrCamera','v34CmrFile'].forEach(function(id){
+  $(id).addEventListener('change',function(){
+   var input=$(id),file=input.files&&input.files[0];input.value='';
+   photoToText(file,'v34CmrStatus','v34CmrPreview','v34CmrRaw')
+    .then(function(text){if(text)applyCmrText(text);});});});
+ $('v34CmrParse').addEventListener('click',function(){
+  applyCmrText(val('v34CmrRaw'));});
+ $('v34CmrGeo').addEventListener('click',function(){
+  status('v34CmrStatus','Rilevo la posizione del dispositivo\u2026');
+  getPosition().then(function(pos){
+   var coords=pos.lat.toFixed(6)+', '+pos.lon.toFixed(6);
+   setVal('v34CmrOrigin',coords);
+   var cb=$('v34CmrConfirm');if(cb)cb.checked=false;
+   return fetchTimeout('https://nominatim.openstreetmap.org/reverse?'+
+    'format=jsonv2&zoom=12&addressdetails=1&accept-language=it&lat='+
+    pos.lat+'&lon='+pos.lon,{headers:{'Accept':'application/json'}},15000)
+   .then(function(res){return res.ok?res.json():null;})
+   .then(function(data){
+    var label=data&&data.display_name?data.display_name:'';
+    status('v34CmrStatus','Partenza dalla geolocalizzazione del dispositivo: '+
+     coords+(pos.accuracy?' (precisione circa '+Math.round(pos.accuracy)+' m)':'')+
+     (label?'. Zona: '+label:'')+
+     '. Verifica che sia il punto di partenza giusto, poi conferma.');})
+   .catch(function(){
+    status('v34CmrStatus','Partenza dalle coordinate del dispositivo: '+coords+
+     '. Verifica il punto, poi conferma.');});})
+  .catch(function(e){status('v34CmrStatus',e.message,true);});});
+ $('v34CmrApply').addEventListener('click',function(){
+  var dest=val('v34CmrDestination').trim(),origin=val('v34CmrOrigin').trim();
+  if(!origin||!dest){
+   status('v34CmrStatus','Partenza e destinazione devono essere entrambe '+
+    'compilate e verificate prima di confermare.',true);return;}
+  if(!$('v34CmrConfirm').checked){
+   status('v34CmrStatus','Spunta la conferma di verifica prima di compilare '+
+    'il viaggio.',true);return;}
+  setVal('origin',origin);setVal('destination',dest);
+  ['origin','destination'].forEach(function(id){
+   var e=$(id);if(e){e.dispatchEvent(new Event('input',{bubbles:true}));
+    e.dispatchEvent(new Event('change',{bubbles:true}));}});
+  status('v34CmrStatus','Viaggio compilato con i dati confermati. Controlla '+
+   'profilo camion, poi premi il pulsante di calcolo che vuoi usare.');
+  window.scrollTo({top:0,behavior:'smooth'});});
+ /* Cronotachigrafo */
+ ['v34TachoCamera','v34TachoFile'].forEach(function(id){
+  $(id).addEventListener('change',function(){
+   var input=$(id),file=input.files&&input.files[0];input.value='';
+   photoToText(file,'v34TachoStatus','v34TachoPreview','v34TachoRaw')
+    .then(function(text){if(text)applyTachoText(text);});});});
+ $('v34TachoParse').addEventListener('click',function(){
+  applyTachoText(val('v34TachoRaw'));});
+ $('v34TachoSave').addEventListener('click',function(){
+  if(!$('v34TachoConfirm').checked){
+   status('v34TachoStatus','Spunta la conferma di verifica: niente viene '+
+    'salvato senza la tua conferma esplicita.',true);return;}
+  var entry={savedAt:Date.now(),
+   driveDay:val('v34TachoDriveDay').trim(),
+   driveBlock:val('v34TachoDriveBlock').trim(),
+   driveWeek:val('v34TachoDriveWeek').trim(),
+   breakTime:val('v34TachoBreak').trim(),
+   rest:val('v34TachoRest').trim(),when:val('v34TachoWhen').trim()};
+  var fields=[entry.driveDay,entry.driveBlock,entry.driveWeek,
+   entry.breakTime,entry.rest].filter(Boolean);
+  if(!fields.length){
+   status('v34TachoStatus','Inserisci almeno un tempo verificato prima di salvare.',true);
+   return;}
+  if(fields.some(function(v){return parseDuration(v)===null;})){
+   status('v34TachoStatus','Usa il formato hh:mm per i tempi, ad esempio 07:35.',true);
+   return;}
+  var list=lsGet('pct.tacho34',[]);list.unshift(entry);
+  lsSet('pct.tacho34',list.slice(0,30));
+  renderTachoSaved();
+  status('v34TachoStatus','Dati cronotachigrafo confermati e salvati su questo dispositivo.');});
+ renderTachoSaved();
+ /* Pause */
+ if(val('departureAt'))setVal('v34PauseStart',val('departureAt'));
+ $('v34PauseCalc').addEventListener('click',runPauseCalc);
+ $('v34PauseFromTacho').addEventListener('click',function(){
+  var list=lsGet('pct.tacho34',[]);
+  if(!list.length){
+   status('v34PauseStatus','Nessun dato tachigrafo confermato salvato: '+
+    'inseriscili e confermali nella sezione cronotachigrafo, oppure scrivili qui.',true);
+   return;}
+  var x=list[0];
+  if(x.driveBlock)setVal('v34PauseBlock',x.driveBlock);
+  if(x.driveDay)setVal('v34PauseDay',x.driveDay);
+  if(!val('v34PauseStart')){
+   var d=new Date(),pad=function(n){return String(n).padStart(2,'0');};
+   setVal('v34PauseStart',d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+
+    pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes()));}
+  status('v34PauseStatus','Dati tachigrafo confermati caricati: verifica ora '+
+   'di partenza, poi calcola.');});
+}
+if(document.readyState==='loading')
+ document.addEventListener('DOMContentLoaded',init);
+else init();
+
+/* Funzioni pure esposte per i test automatici (nessun dato utente). */
+window.V34Planner={extractCmr:extractCmr,parseTacho:parseTacho,
+ parseDuration:parseDuration,pauseCalc:pauseCalc,nextBans:nextBans,
+ holidayName:holidayName,buildOrsBody:buildOrsBody,
+ overpassQuery:overpassQuery,parseCoords:parseCoords,applyTheme:applyTheme};
+})();
+</script>
+<!--V34-PLANNER-SCRIPT-END-->
 </body>
 </html>

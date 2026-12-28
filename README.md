@@ -27,10 +27,17 @@ CQC Merci in Italia.
 - Profilo candidato: foto, dati, corso CQC (accelerato 140 ore,
   ordinario 280 o personalizzato), calendario presenze con ore
   frequentate/mancanti e stima di fine teoria e scadenza esame
-- Schede con correzione immediata e spiegazioni
-- Studio per capitolo, video e ricerca nelle domande
+- Schede con correzione immediata e spiegazioni in stile tutor
+  (verdetto, "In pratica", "Attenzione all'esame", quesiti collegati)
+- "Continua da dove eri rimasto" e "Capitolo da ripassare" nelle
+  correzioni e nei PDF
+- Studio per capitolo con riassunti, video e ricerca nelle domande
 - Lettura vocale delle domande ed esportazione PDF
-- Pianificatore viaggio camion con profili veicolo
+- Pianificatore viaggio camion potenziato: profilo veicolo HGV,
+  percorso camion, checklist pre-partenza, divieti, soste, finestre
+  di pausa, lettura guidata cronotachigrafo/CMR da foto
+- Home pulita con tasti raggruppati dai contorni oro e reset
+  simulazioni dedicato; transizioni tra schermate
 - Interfaccia "Notte in autostrada", tema chiaro/scuro, effetto
   Liquid Glass, esame e schede a due colonne in orizzontale
 - Solo barra di navigazione inferiore: Home, Esame, Schede, Studio,
@@ -41,6 +48,16 @@ delle Infrastrutture e dei Trasporti. Le spiegazioni sono note di
 studio non ufficiali. Applicazione non affiliata al Ministero.
 
 Foto, dati del profilo e presenze restano solo sul telefono.
+
+## Novità v0.3
+
+Home ridisegnata con barra di selezione in basso e tasti raggruppati
+dai contorni oro, "Continua da dove eri rimasto", "Capitolo da
+ripassare", spiegazioni in stile tutor per tutte le 3.696 domande,
+riassunti di studio per capitolo, transizioni tra schermate, reset
+simulazioni affidabile, Liquid Glass migliorato e pianificatore
+viaggio camion potenziato. I dati delle versioni precedenti vengono
+conservati.
 
 ## Licenza
 

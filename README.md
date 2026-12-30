@@ -66,3 +66,10 @@ No: le nuove versioni usano la stessa firma e conservano statistiche, profilo ed
 Nessun account, nessuna pubblicità: statistiche, profilo ed errori restano sul telefono. Applicazione di studio non ufficiale, non affiliata al Ministero delle Infrastrutture e dei Trasporti.
 
 Creata da **Leonardagoro Formato**. Licenza MIT.
+
+
+## Novità v0.4 + TV v0.1 (in preparazione)
+
+- Android v0.4: pulsante donazione “☕ Vuoi offrire un caffè?” con QR PayPal, prova voce e stato TTS italiano.
+- Nuova **Quiz CQC Merci TV v0.1** separata per Android TV/Fire TV: telecomando D-pad completo, focus visibile, testo grande, banner Leanback, QR PayPal grande e TTS nativo con fallback segnalato.
+- Sorgenti TV in `tv/`.

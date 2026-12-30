@@ -274,7 +274,21 @@ body.liquid #home .heroCard h2,body.liquid #home .heroCard b{color:#fff!importan
 body.light.liquid #home .heroCard{background:linear-gradient(135deg,rgba(92,18,32,.92),rgba(16,26,48,.92))!important;color:#fff!important}
 body.light.liquid #home .heroCard h2,body.light.liquid #home .heroCard b,body.light.liquid #home .heroCard span{color:#fff!important}
 </style>
-</head><body>
+
+<style id="coffeeStyle">
+#coffeeBtnHome{width:100%;margin:14px 0 4px;background:linear-gradient(135deg,#0070ba,#003087)!important;color:#fff!important;border:2px solid #ffc439!important;font-size:17px}
+#coffeeModal{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;background:rgba(3,8,20,.78);padding:18px}
+#coffeeModal.open{display:flex}
+.coffeeBox{width:min(440px,100%);max-height:94vh;overflow:auto;text-align:center;background:#fff;color:#14213d;border:3px solid #ffc439;border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.coffeeBox h2{margin:0 0 8px}.coffeeBox p{line-height:1.5}
+.coffeeBox img{width:min(320px,82vw);display:block;margin:14px auto;border-radius:16px;background:#fff}
+.coffeeBox .coffeePaypal{width:100%;background:#0070ba!important;color:#fff!important}
+.coffeeBox .coffeeClose{width:100%;margin-top:10px}
+#audioTestBox{margin-top:12px;padding:12px;border:1.5px solid #d9a441;border-radius:16px}
+#ttsStatus{font-size:14px;line-height:1.45;margin-top:8px}
+body.tv .coffeeBox{width:min(760px,92vw);padding:30px}.body.tv .coffeeBox img{width:min(460px,70vh)}
+body.tv #coffeeBtnHome{font-size:24px;min-height:72px}
+</style></head><body>
 <script id="v341Base">
 var landscape=false;
 function updateDash(){
@@ -433,7 +447,7 @@ text-align:center;color:#fff;padding:0 24px;text-shadow:0 2px 12px #000">
 che ha ideato e voluto questa applicazione,<br>
 pensata per studiare la CQC Merci<br>in modo semplice e completo.</p>
 <p style="font-size:22px;line-height:1.7;margin-top:70px">🚛 Buono studio e buona strada!</p>
-<p style="font-size:18px;margin-top:70px">Quiz CQC Merci • Versione 0.3<br>Creata da Formato Leonardagoro</p>
+<p style="font-size:18px;margin-top:70px">Quiz CQC Merci • Versione 0.4<br>Creata da Formato Leonardagoro</p>
 <div style="height:82vh"></div></div></div>
 <style>@keyframes credits{from{transform:translateY(100%)}to{transform:translateY(-100%)}}</style>
 </section>
@@ -706,7 +720,7 @@ renderChapters();stats();
  </div>
 <p><button style="width:100%" onclick="toggleSettings()">Chiudi</button></p>
 </div>
-<footer>Creata da <b>Formato Leonardagoro</b><br>Quiz CQC Merci • Versione 0.3</footer>
+<footer>Creata da <b>Formato Leonardagoro</b><br>Quiz CQC Merci • Versione 0.4</footer>
 <script>
 function toggleSettings(){const p=document.getElementById('settingsPanel');p.hidden=!p.hidden}
 function setTheme(t){document.body.classList.remove('light','dark');document.body.classList.add(t);
@@ -3325,4 +3339,37 @@ function bindResetEx(){
 bindResetEx();setTimeout(bindResetEx,400);setTimeout(bindResetEx,1400);
 })();
 </script>
-</body></html>
+
+<script id="coffeeScript">
+(function(){
+function makeBtn(id){var b=document.createElement('button');b.id=id;b.type='button';b.textContent='☕ Vuoi offrire un caffè?';b.onclick=openCoffee;return b;}
+window.openCoffee=function(){var m=document.getElementById('coffeeModal');if(m){m.classList.add('open');var c=m.querySelector('.coffeePaypal');if(c)setTimeout(function(){c.focus();},60);}};
+window.closeCoffee=function(){var m=document.getElementById('coffeeModal');if(m)m.classList.remove('open');var b=document.getElementById('coffeeBtnHome');if(b)b.focus();};
+window.openPaypalCoffee=function(){var u='https://www.paypal.com/qrcodes/p2pqrc/T8KDH5UKPWMFS';if(window.AndroidBridge&&AndroidBridge.openUrl)AndroidBridge.openUrl(u);else window.open(u,'_blank');};
+window.__ttsStatus=function(msg){var e=document.getElementById('ttsStatus');if(e)e.textContent=msg;};
+window.testAudioCoffee=function(){var phrase='Prova audio. Quiz CQC Merci è pronto per studiare.';window.__ttsStatus('🔊 Prova audio in corso…');
+ if(window.AndroidBridge&&AndroidBridge.testAudio){var s=AndroidBridge.testAudio(phrase);if(s)window.__ttsStatus(s);}
+ else if(typeof speak==='function')speak(phrase);else window.__ttsStatus('⚠️ Audio non disponibile su questo dispositivo.');};
+function init(){
+ if(!document.getElementById('coffeeModal')){
+  var m=document.createElement('div');m.id='coffeeModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML='<div class="coffeeBox"><h2>☕ Vuoi offrire un caffè?</h2>'+
+   '<p>Donazione libera a <b>Leonardagoro Formato</b> tramite PayPal.<br>Inquadra il codice QR con il telefono, oppure premi il pulsante qui sotto.</p>'+
+   '<img src="paypal-qr.png" alt="Codice QR PayPal di Leonardagoro Formato">'+
+   '<button type="button" class="coffeePaypal" onclick="openPaypalCoffee()">Apri PayPal</button>'+
+   '<button type="button" class="sec coffeeClose" onclick="closeCoffee()">Chiudi</button></div>';
+  m.addEventListener('click',function(e){if(e.target===m)closeCoffee();});document.body.appendChild(m);}
+ var home=document.getElementById('home');
+ if(home&&!document.getElementById('coffeeBtnHome'))home.appendChild(makeBtn('coffeeBtnHome'));
+ var panel=document.getElementById('settingsPanel');
+ if(panel&&!document.getElementById('coffeeBtnSettings')){var b=makeBtn('coffeeBtnSettings');b.style.width='100%';b.style.marginTop='14px';panel.appendChild(b);}
+ if(panel&&!document.getElementById('audioTestBox')){
+  var box=document.createElement('div');box.id='audioTestBox';
+  box.innerHTML='<h3>🔊 Prova audio</h3><button type="button" style="width:100%" onclick="testAudioCoffee()">▶ Prova la voce</button><div id="ttsStatus" role="status">Premi per verificare la voce del dispositivo.</div>';
+  panel.appendChild(box);}
+ if(window.AndroidBridge&&AndroidBridge.getTtsStatus){try{var s=AndroidBridge.getTtsStatus();if(s)window.__ttsStatus(s);}catch(e){}}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setTimeout(init,500);setTimeout(init,1500);
+})();
+</script></body></html>

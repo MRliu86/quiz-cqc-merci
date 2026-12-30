@@ -1,0 +1,29 @@
+name: tmp-droidify
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/tmp-droidify.yml"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          rm -rf /tmp/unz && mkdir -p /tmp/unz
+          unzip -o droidify-quiz-cqc-merci-v0.4-tv.zip -d /tmp/unz
+          find /tmp/unz -maxdepth 3 -print
+          SRC=/tmp/unz/docs-fdroid-repo
+          if [ ! -f "$SRC/index-v1.jar" ]; then SRC=$(dirname "$(find /tmp/unz -name index-v1.jar | head -1)"); fi
+          test -f "$SRC/index-v1.jar"
+          rm -rf docs/fdroid/repo
+          mkdir -p docs/fdroid/repo
+          cp -a "$SRC"/. docs/fdroid/repo/
+          rm -f droidify-quiz-cqc-merci-v0.4-tv.zip .github/workflows/tmp-droidify.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Aggiorna indice Droid-ify v0.4+TV"
+          git push

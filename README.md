@@ -68,7 +68,7 @@ Nessun account, nessuna pubblicità: statistiche, profilo ed errori restano sul 
 Creata da **Leonardagoro Formato**. Licenza MIT.
 
 
-## Novità v0.4 + TV v0.1 (in preparazione)
+## Novità v0.4 + TV v0.1
 
 - Android v0.4: pulsante donazione “☕ Vuoi offrire un caffè?” con QR PayPal, prova voce e stato TTS italiano.
 - Nuova **Quiz CQC Merci TV v0.1** separata per Android TV/Fire TV: telecomando D-pad completo, focus visibile, testo grande, banner Leanback, QR PayPal grande e TTS nativo con fallback segnalato.

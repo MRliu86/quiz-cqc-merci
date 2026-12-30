@@ -1,0 +1,42 @@
+name: Orion extract quiz temporary
+on:
+  push:
+    paths:
+      - 'quiz-cqc-merci-orion-style.zip'
+      - '.github/workflows/orion-extract-quiz2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Orion package and clean temporary files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/orion-pkg
+          mkdir -p /tmp/orion-pkg
+          unzip -o quiz-cqc-merci-orion-style.zip -d /tmp/orion-pkg
+          SRC=/tmp/orion-pkg
+          if [ ! -f "$SRC/README.md" ] && [ ! -f "$SRC/docs/index.html" ]; then
+            COUNT=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | wc -l)
+            FILES=$(find "$SRC" -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$COUNT" = "1" ] && [ "$FILES" = "0" ]; then
+              SRC=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d)
+            fi
+          fi
+          echo "Package source: $SRC"
+          find "$SRC" -maxdepth 3 -print | sort
+          rsync -a --exclude='.git/' --exclude='__MACOSX/' --exclude='.DS_Store' --exclude='quiz-cqc-merci-orion-style.zip' "$SRC"/ ./
+          rm -f quiz-cqc-merci-orion-style.zip .github/workflows/orion-extract-quiz2.yml
+          rm -rf .github/workflows/orion-extract-quiz.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Sito e README stile Orion Store con contatore download"
+          git push

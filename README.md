@@ -73,3 +73,9 @@ Creata da **Leonardagoro Formato**. Licenza MIT.
 - Android v0.4:prova voce e stato TTS italiano.
 - Nuova **Quiz CQC Merci TV v0.1** separata per Android TV/Fire TV: telecomando D-pad completo, focus visibile, testo grande, banner Leanback, TTS nativo con fallback segnalato.
 - Sorgenti TV in `tv/`.
+
+## Aggiornamenti con Obtainium
+
+1. Installa [Obtainium](https://github.com/ImranR98/Obtainium/releases).
+2. Tocca **Aggiungi app** e incolla l'URL di questo repository: `https://github.com/MRliu86/quiz-cqc-merci`
+3. Conferma: Obtainium rileverà le nuove release GitHub e ti proporrà l'aggiornamento dell'APK.

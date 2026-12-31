@@ -1,0 +1,2 @@
+Impostare in GitHub > About > Topics (non è un file del repository; questo file serve solo come promemoria e può non essere committato):
+android cqc cqc-merci quiz-patente esame-cqc android-tv fire-tv offline kotlin java open-source italia

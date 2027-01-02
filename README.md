@@ -56,6 +56,10 @@ Foto, dati del profilo e presenze restano solo sul telefono.
 - Impostazioni riorganizzate: Profilo, Piano studio, Statistiche, Impostazioni
 - Home con candidato e data prevista esame; torta 3D statistiche sempre visibile
 - Tutor con reazioni nel ripasso; griglia 1–70 con colori chiari; Studio con Leggi/Stop
+- Home ripulita, tutor visibile, barra Home/Esame/Schede/Studio/Incroci/Viaggio
+- Incroci per camion e mini gioco parcheggio bilico con volante touch
+- Chat tutor offline (avatar animato): risposte da riassunti, listato e tuoi errori, scritto o audio
+- Tocco sulla torta Home apre le Statistiche; ingranaggio Impostazioni più grande
 
 ## Novità v0.3
 

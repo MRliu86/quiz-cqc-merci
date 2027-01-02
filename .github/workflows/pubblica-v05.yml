@@ -1,0 +1,54 @@
+name: Pubblica v0.5
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Estrai pacchetto e aggiorna main
+        run: |
+          set -eux
+          mkdir -p /tmp/pkg
+          unzip -o .upload-v05/pacchetto-upload-github-v0.5-definitivo.zip -d /tmp/pkg
+          find /tmp/pkg -type f | sort
+          SRC=/tmp/pkg
+          if [ ! -e "$SRC/README.md" ] && [ ! -d "$SRC/assets" ]; then
+            for d in "$SRC"/*/; do
+              if [ -e "${d}README.md" ] || [ -d "${d}assets" ]; then SRC="${d%/}"; break; fi
+            done
+          fi
+          echo "SRC=$SRC"
+          APK=$(find "$SRC" -maxdepth 2 -name 'Quiz-CQC-Merci-v0.5.apk' | head -n 1)
+          test -n "$APK"
+          cp "$APK" /tmp/Quiz-CQC-Merci-v0.5.apk
+          (cd "$SRC" && tar --exclude='./Quiz-CQC-Merci-v0.5.apk' -cf - .) | tar -xf - -C .
+          rm -rf .upload-v05 .github/workflows/pubblica-v05.yml
+          git config user.name "MRliu86"
+          git config user.email "MRliu86@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Quiz CQC Merci v0.5: incroci camion e parcheggio, appunti, tutor chat, Home ripulita, statistiche corrette"
+          git push origin main
+      - name: Crea Release v0.5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          cat > /tmp/note.md <<'EOF'
+          - Incroci per camion con ingombri e mini gioco parcheggio bilico con volante
+          - Appunti errori
+          - Tutor chat offline scritto/audio
+          - Impostazioni Profilo/Piano studio/Statistiche
+          - Home ripulita, barra 6 voci, torta 3D toccabile
+          - Studio Leggi/Stop singolo
+          - Griglia schede/esame colori corretta
+          - Pianificatore mantenuto
+          EOF
+          if gh release view v0.5 >/dev/null 2>&1; then
+            gh release upload v0.5 /tmp/Quiz-CQC-Merci-v0.5.apk --clobber
+            gh release edit v0.5 --title "Quiz CQC Merci v0.5" --notes-file /tmp/note.md
+          else
+            gh release create v0.5 /tmp/Quiz-CQC-Merci-v0.5.apk --target main --title "Quiz CQC Merci v0.5" --notes-file /tmp/note.md
+          fi

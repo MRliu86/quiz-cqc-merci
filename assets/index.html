@@ -447,7 +447,7 @@ text-align:center;color:#fff;padding:0 24px;text-shadow:0 2px 12px #000">
 che ha ideato e voluto questa applicazione,<br>
 pensata per studiare la CQC Merci<br>in modo semplice e completo.</p>
 <p style="font-size:22px;line-height:1.7;margin-top:70px">🚛 Buono studio e buona strada!</p>
-<p style="font-size:18px;margin-top:70px">Quiz CQC Merci • Versione 0.4<br>Creata da Formato Leonardagoro</p>
+<p style="font-size:18px;margin-top:70px">Quiz CQC Merci • Versione 0.5<br>Creata da Formato Leonardagoro</p>
 <div style="height:82vh"></div></div></div>
 <style>@keyframes credits{from{transform:translateY(100%)}to{transform:translateY(-100%)}}</style>
 </section>
@@ -720,7 +720,7 @@ renderChapters();stats();
  </div>
 <p><button style="width:100%" onclick="toggleSettings()">Chiudi</button></p>
 </div>
-<footer>Creata da <b>Formato Leonardagoro</b><br>Quiz CQC Merci • Versione 0.4</footer>
+<footer>Creata da <b>Formato Leonardagoro</b><br>Quiz CQC Merci • Versione 0.5</footer>
 <script>
 function toggleSettings(){const p=document.getElementById('settingsPanel');p.hidden=!p.hidden}
 function setTheme(t){document.body.classList.remove('light','dark');document.body.classList.add(t);
@@ -3372,4 +3372,598 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 setTimeout(init,500);setTimeout(init,1500);
 })();
-</script></body></html>
+</script><style id="v05Style">
+
+.mpBadge{display:inline-block;background:linear-gradient(90deg,#0b6bff,#7b3fe4);color:#fff;
+ font-weight:900;letter-spacing:1.5px;padding:8px 14px;border-radius:8px;transform:skewX(-8deg);
+ box-shadow:0 3px 12px rgba(0,0,0,.45);margin-bottom:12px;font-size:15px}
+.mpBadge span{background:#f2b45c;color:#111;padding:1px 8px;border-radius:4px;margin-left:7px}
+.mpCatCard{border-top:4px solid #f2b45c!important}
+.mpCatHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mpCatIcon{font-size:38px;line-height:1}
+.mpCatName{font-size:24px;font-weight:900;margin:0}
+.mpFmt{font-weight:800;color:#b45309}
+body.dark .mpFmt{color:#f2c66d}
+.mpPill{display:inline-block;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:900}
+.mpPill.ok{background:#dcfce7;color:#166534}.mpPill.wait{background:#fef3c7;color:#92400e}
+.mpBtnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mpBtnRow button{flex:1;min-width:150px}
+.mpCatGrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:700px){.mpCatGrid{grid-template-columns:1fr 1fr}}
+.mpCatBtn{text-align:left;background:#eef3f9!important;color:#14243a!important;
+ border:2px solid #cbd6e2!important;border-radius:16px!important;padding:14px 16px!important;
+ box-shadow:none!important;line-height:1.45}
+body.dark .mpCatBtn{background:#223a56!important;color:#e8f0fa!important;border-color:#2b4a6b!important}
+.mpCatBtn b{font-size:19px}
+.mpCatBtn .mpFmt{display:block;font-size:15px;margin:2px 0}
+.mpCatBtn .mpBase{display:block;font-size:14px;opacity:.82;font-weight:600}
+.mpCatBtn.sel{border-color:#f2b45c!important;outline:3px solid rgba(242,180,92,.55)}
+.mpCatBtn:focus-visible,.mpSeqBtn:focus-visible{outline:4px solid #ffc439!important;outline-offset:3px}
+.mpModalBox{background:#fff;color:#14243a;border-radius:22px;padding:22px;max-width:760px;
+ width:100%;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+body.dark .mpModalBox{background:#16283d;color:#e8f0fa}
+.mpModalBox h2{margin:0 0 6px;font-size:27px}
+body.mpPrep #continue34,body.mpPrep #pieCard34,body.mpPrep .heroCard,
+body.mpPrep .dashGrid,body.mpPrep #home .actionGrid{display:none!important}
+.mpHier{margin:10px 0;padding-left:26px;line-height:1.65;font-size:17px}
+.mpHier li{margin:7px 0}
+.mpScenGrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:980px){.mpScenGrid{grid-template-columns:1fr 1fr}}
+.mpScen svg{width:100%;max-width:360px;height:auto;display:block;margin:8px auto;
+ border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.mpSeqRow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.mpSeqBtn{width:58px;height:58px;border-radius:50%!important;font-size:22px!important;padding:0!important}
+.mpSeqBtn:disabled{opacity:.35}
+.mpSeqView{font-size:20px;font-weight:900;min-height:28px;letter-spacing:1px}
+.mpFb{border-radius:12px;padding:13px;margin-top:10px;line-height:1.55}
+.mpFb.good{background:#e7f7ee;border-left:6px solid #1d9d55;color:#14532d}
+.mpFb.bad{background:#fdecea;border-left:6px solid #d92d20;color:#7f1d1d}
+.mpExpl{margin-top:10px;line-height:1.6}
+.mpDone{color:#16a34a;font-weight:900}
+body.tv .mpModalBox{max-width:1180px;padding:34px 40px}
+body.tv .mpCatGrid{grid-template-columns:1fr 1fr}
+body.tv .mpCatBtn b{font-size:25px}body.tv .mpCatBtn .mpFmt{font-size:19px}
+body.tv .mpCatBtn .mpBase{font-size:17px}
+body.tv .mpScenGrid{grid-template-columns:1fr 1fr}
+body.tv .mpScen svg{max-width:430px}
+body.tv .mpSeqBtn{width:74px;height:74px;font-size:28px!important}
+body.tv .mpHier{font-size:22px}
+/* v0.5 griglia: non risposte grigie, date oro, attuale forte, giuste verdi, sbagliate rosse */
+body .qgrid button,body .qgrid34 button{background:#8a94a6!important;color:#fff!important;border:1.5px solid #6b7280!important;opacity:1!important;filter:none!important}
+body.light .qgrid button,body.light .qgrid34 button{background:#9aa3b2!important;color:#fff!important}
+body .qgrid button.done,body .qgrid34 button.done{background:linear-gradient(160deg,#f6c453,#d99a1f)!important;color:#3a2700!important;border-color:#b97e1e!important}
+body .qgrid button.ok34,body .qgrid34 button.ok34{background:#1d9e4b!important;color:#fff!important;border-color:#0f6e32!important}
+body .qgrid button.no34,body .qgrid34 button.no34{background:#d92d20!important;color:#fff!important;border-color:#8f1d14!important}
+body .qgrid button.cur,body .qgrid34 button.cur{outline:4px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px #f59e0b,0 6px 16px rgba(0,0,0,.45)!important;transform:scale(1.14);font-weight:900;z-index:2;position:relative}
+body .qgrid button:disabled,body .qgrid34 button:disabled{opacity:1!important;filter:none!important}
+.legend34 .dot34{background:#8a94a6}.legend34 .dDone{background:#f0b93e;border-color:#b97e1e}
+.legend34 .dOk{background:#1d9e4b;border-color:#0f6e32}.legend34 .dNo{background:#d92d20;border-color:#8f1d14}
+.setMenu5{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.setMenu5 button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:16px;border-radius:16px;text-align:left;font-size:17px}
+.setMenu5 button span{font-size:13px;opacity:.85;font-weight:400}
+.tutor5{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid var(--gold341,#d9a441)}
+.tutorFace5{font-size:34px;line-height:1}
+.tutorInline5{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;border:1.5px solid var(--gold341,#d9a441)}
+.readBtns5{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.readBtns5 button{flex:1;min-width:140px;min-height:52px}
+
+#tabProfile{display:none!important}
+
+</style>
+<script>window.__INC_SECTION05='<section id="incroci" hidden>\n <div class="card"><h2 style="margin-top:0">🚦 Incroci e precedenze</h2>\n <p>Figure originali dall\'alto: i veicoli sono lettere, la freccia mostra dove\n vogliono andare. Per ogni scenario tocca i veicoli <b>nell\'ordine di passaggio</b>,\n poi premi Verifica e leggi la spiegazione.</p>\n <p class="mpDone" id="mpIncrociProg"></p>\n <h3>Gerarchia delle precedenze</h3>\n <ol class="mpHier">\n  <li>🚨 <b>Veicolo in emergenza</b> con sirena e lampeggiante: tutti gli danno strada.</li>\n  <li>👮 <b>Agente del traffico</b>: le sue indicazioni prevalgono su semaforo e segnali.</li>\n  <li>🚦 <b>Semaforo funzionante</b> (il giallo lampeggiante non regola: si torna a segnali e regole).</li>\n  <li>🛑 <b>Segnali verticali di precedenza</b>: STOP, dare precedenza, strada con diritto di precedenza.</li>\n  <li>➖ <b>Segnaletica orizzontale</b>: strisce di arresto e di dare precedenza, attraversamenti.</li>\n  <li>🚶 <b>Regole speciali</b>: pedoni e ciclisti sulle strisce, svolta a sinistra che cede\n  a chi arriva di fronte, sbocchi privati e manovre che cedono a tutti.</li>\n  <li>➡️ <b>Precedenza a destra</b>: la regola residua quando non c\'è altro (art. 145).</li>\n </ol>\n <p class="meta">Rotatoria: conta il segnale all\'ingresso. Con il dare precedenza passa\n prima chi è già dentro; senza segnale torna la precedenza a destra. Il segnale blu\n di rotatoria indica solo il verso di circolazione, non la precedenza.</p>\n <div class="mpBtnRow"><button type="button" class="sec" onclick="openCoffee()">☕ Vuoi offrire un caffè?</button></div>\n </div>\n <div class="mpScenGrid" id="mpScenList"></div>\n</section>';</script>
+<script id="v05Incroci">
+(function(){
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var ARM={S:{x:176,y:262,a:-90},N:{x:144,y:58,a:90},W:{x:58,y:176,a:0},E:{x:262,y:144,a:180}};
+var EXIT={S:{straight:[176,38],left:[38,144],right:[282,176]},
+ N:{straight:[144,282],left:[282,176],right:[38,144]},
+ W:{straight:[282,176],left:[176,38],right:[144,282]},
+ E:{straight:[38,144],left:[144,282],right:[176,38]}};
+var SCEN=[
+ {id:'destra',title:'1 · Senza segnali: precedenza a destra',road:'cross',
+  vehicles:[{l:'A',arm:'S',turn:'straight',c:'#2563eb'},
+            {l:'B',arm:'W',turn:'straight',c:'#dc2626'},
+            {l:'C',arm:'N',turn:'left',c:'#16a34a'}],
+  signs:[],order:['A','B','C'],
+  desc:'Nessun segnale e nessun semaforo. A arriva da sud e va dritto; B da ovest e va dritto; C da nord e svolta a sinistra.',
+  explain:'Senza segnali vale la precedenza a destra. A non ha nessuno alla propria destra, e C svoltando a sinistra deve comunque lasciarlo passare: passa A. Poi B, perché C lo ha alla propria destra. Ultimo C, che completa la svolta a sinistra a incrocio libero.',
+  norm:'Art. 145 Codice della Strada — precedenza a destra e svolta a sinistra.'},
+ {id:'stop',title:'2 · STOP sulla secondaria',road:'cross',
+  vehicles:[{l:'A',arm:'W',turn:'left',c:'#2563eb'},
+            {l:'B',arm:'S',turn:'straight',c:'#dc2626'},
+            {l:'C',arm:'E',turn:'straight',c:'#16a34a'}],
+  signs:[{t:'stop',x:210,y:220}],order:['C','A','B'],
+  desc:'A da ovest svolta a sinistra verso nord; B da sud va dritto ma ha lo STOP; C da est va dritto sulla strada principale.',
+  explain:'C va dritto sulla principale e passa per primo. A, svoltando a sinistra, lascia passare C che arriva di fronte, poi svolta. B con lo STOP si ferma sempre e dà precedenza a tutti: ultimo.',
+  norm:'Art. 145 Codice della Strada — segnale di STOP: arresto e precedenza.'},
+ {id:'dare',title:'3 · Dare precedenza a T',road:'t',
+  vehicles:[{l:'A',arm:'W',turn:'straight',c:'#2563eb'},
+            {l:'B',arm:'S',turn:'right',c:'#dc2626'},
+            {l:'C',arm:'E',turn:'left',c:'#16a34a'}],
+  signs:[{t:'yield',x:210,y:220}],order:['A','C','B'],
+  desc:'Incrocio a T: la principale è orizzontale. A da ovest va dritto; C da est svolta a sinistra verso sud; B dalla secondaria a sud, con dare precedenza, svolta a destra.',
+  explain:'A sulla principale va dritto e passa. C, sempre sulla principale ma in svolta a sinistra, cede ad A che arriva di fronte e poi passa. B con il dare precedenza cede a entrambi i sensi della principale, anche svoltando a destra: ultimo.',
+  norm:'Art. 145 Codice della Strada — dare precedenza: rallentare e fermarsi se occorre.'},
+ {id:'svolta',title:'4 · Svolta a sinistra e pedone',road:'cross',zebra:'W',
+  vehicles:[{l:'A',arm:'S',turn:'left',c:'#2563eb'},
+            {l:'B',arm:'N',turn:'straight',c:'#dc2626'},
+            {l:'P',kind:'ped',x:96,y:160,c:'#7c3aed'}],
+  signs:[],order:['B','P','A'],
+  desc:'A da sud svolta a sinistra verso ovest; B da nord va dritto; il pedone P sta attraversando sulle strisce proprio la strada a ovest, quella in cui A vuole entrare.',
+  explain:'B arriva di fronte e va dritto: A che svolta a sinistra deve lasciarlo passare. A deve dare precedenza anche al pedone sulle strisce della strada di destinazione. Quindi B, poi P finisce di attraversare, infine A svolta. B e P non si incrociano: in pratica possono muoversi insieme, ma A aspetta entrambi.',
+  norm:'Artt. 154 e 191 Codice della Strada — svolta a sinistra e pedoni sulle strisce.'},
+ {id:'rotatoria',title:'5 · Rotatoria con dare precedenza',road:'round',
+  vehicles:[{l:'A',x:102,y:216,a:45,c:'#2563eb'},
+            {l:'B',arm:'S',y:256,turn:'straight',c:'#dc2626'},
+            {l:'C',arm:'S',y:298,turn:'straight',c:'#64748b'}],
+  signs:[{t:'yield',x:210,y:222}],order:['A','B','C'],
+  desc:'A è già in rotatoria e sta passando davanti all\u2019ingresso sud. B è all\u2019ingresso sud con il dare precedenza; C è in coda dietro B allo stesso ingresso.',
+  explain:'Con il dare precedenza all\u2019ingresso, chi è già in rotatoria passa per primo: A. Poi entra B, quindi C che era in coda. Attenzione: senza il segnale all\u2019ingresso varrebbe la precedenza a destra; il segnale blu di rotatoria indica solo il verso, non la precedenza.',
+  norm:'Art. 145 Codice della Strada — precedenza in rotatoria secondo il segnale all\u2019ingresso.'},
+ {id:'semaforo',title:'6 · Semaforo: verde e svolta a sinistra',road:'cross',
+  vehicles:[{l:'A',arm:'W',turn:'straight',c:'#2563eb'},
+            {l:'B',arm:'S',turn:'straight',c:'#dc2626'},
+            {l:'C',arm:'E',turn:'left',c:'#16a34a'}],
+  signs:[{t:'light-g',x:106,y:216},{t:'light-r',x:210,y:220},{t:'light-g',x:214,y:104}],
+  order:['A','C','B'],
+  desc:'A da ovest ha il verde e va dritto; C da est ha il verde e svolta a sinistra verso sud; B da sud ha il rosso.',
+  explain:'Il verde è per A e C. C svoltando a sinistra lascia passare A che arriva di fronte e va dritto, poi svolta. B con il rosso resta fermo: passerà per ultimo, quando avrà il verde.',
+  norm:'Artt. 41 e 154 Codice della Strada — semaforo e svolta a sinistra.'},
+ {id:'agente',title:'7 · Agente del traffico',road:'cross',agent:true,
+  vehicles:[{l:'A',arm:'S',turn:'straight',c:'#2563eb'},
+            {l:'B',arm:'W',turn:'left',c:'#dc2626'},
+            {l:'C',arm:'E',turn:'straight',c:'#16a34a'}],
+  signs:[],order:['C','B','A'],
+  desc:'L\u2019agente al centro tiene le braccia distese orizzontalmente verso est e ovest. A da sud lo vede di fronte e va dritto; B da ovest svolta a sinistra; C da est va dritto.',
+  explain:'L\u2019agente prevale su semaforo e segnali. Con le braccia distese devono fermarsi i veicoli che provengono da fronte e dorso (A da sud), mentre hanno via libera quelli che provengono dai lati, paralleli alle braccia (B e C). Tra loro, B svoltando a sinistra cede a C che va dritto: ordine C, B, e A solo quando l\u2019agente gli darà via libera.',
+  norm:'Art. 43 Codice della Strada — segnali degli agenti del traffico.'}
+];
+function checkOrder(sc,seq){return seq.length===sc.order.length&&
+ seq.every(function(l,i){return l===sc.order[i];});}
+
+function vehPos(v){var p=v.arm?ARM[v.arm]:{x:v.x,y:v.y,a:v.a||0};
+ return {x:(v.x!==undefined?v.x:p.x),y:(v.y!==undefined?v.y:p.y),
+         a:(v.a!==undefined?v.a:p.a)};}
+function arrowPath(v){
+ if(!v.arm||!v.turn)return '';
+ var p=vehPos(v),ex=EXIT[v.arm][v.turn];
+ var rad=p.a*Math.PI/180,sx=p.x+Math.cos(rad)*26,sy=p.y+Math.sin(rad)*26;
+ if(v.turn==='straight')return 'M'+sx+','+sy+' L'+ex[0]+','+ex[1];
+ var cx=(v.arm==='S'||v.arm==='N')?p.x:ex[0];
+ var cy=(v.arm==='S'||v.arm==='N')?ex[1]:p.y;
+ return 'M'+sx+','+sy+' Q'+cx+','+cy+' '+ex[0]+','+ex[1];}
+function signSvg(s){
+ if(s.t==='stop'){var pts='';for(var i=0;i<8;i++){var an=Math.PI/8+i*Math.PI/4;
+   pts+=(s.x+17*Math.cos(an)).toFixed(1)+','+(s.y+17*Math.sin(an)).toFixed(1)+' ';}
+  return '<polygon points="'+pts+'" fill="#c81e1e" stroke="#fff" stroke-width="2.5"/>'+
+   '<text x="'+s.x+'" y="'+(s.y+3)+'" text-anchor="middle" font-size="8.5" '+
+   'font-weight="900" fill="#fff">STOP</text>';}
+ if(s.t==='yield')return '<polygon points="'+s.x+','+(s.y-16)+' '+(s.x-16)+','+(s.y+12)+
+  ' '+(s.x+16)+','+(s.y+12)+'" fill="#fff" stroke="#c81e1e" stroke-width="5" stroke-linejoin="round"/>';
+ var lit=s.t==='light-g'?'#22c55e':'#ef4444';
+ return '<rect x="'+(s.x-9)+'" y="'+(s.y-25)+'" width="18" height="50" rx="6" fill="#111827"/>'+
+  '<circle cx="'+s.x+'" cy="'+(s.y-15)+'" r="6" fill="'+(s.t==='light-r'?lit:'#3f3f46')+'"/>'+
+  '<circle cx="'+s.x+'" cy="'+s.y+'" r="6" fill="#3f3f46"/>'+
+  '<circle cx="'+s.x+'" cy="'+(s.y+15)+'" r="6" fill="'+(s.t==='light-g'?lit:'#3f3f46')+'"/>';}
+function roadsSvg(sc){
+ var g='<rect width="320" height="320" fill="#cfe3c8"/>';
+ var road='#3f4a5a',dash='stroke="#f8fafc" stroke-width="3" stroke-dasharray="12 10"';
+ if(sc.road==='round'){
+  g+='<rect x="128" y="0" width="64" height="320" fill="'+road+'"/>'+
+     '<rect x="0" y="128" width="320" height="64" fill="'+road+'"/>'+
+     '<circle cx="160" cy="160" r="80" fill="none" stroke="'+road+'" stroke-width="46"/>'+
+     '<circle cx="160" cy="160" r="56" fill="#9dc08b" stroke="#f2b45c" stroke-width="4"/>'+
+     '<path d="M232,118 A80,80 0 0 0 196,92" fill="none" stroke="#fff" stroke-width="4" marker-end="url(#mpAh-'+sc.id+')"/>'+
+     '<path d="M88,202 A80,80 0 0 0 124,228" fill="none" stroke="#fff" stroke-width="4" marker-end="url(#mpAh-'+sc.id+')"/>';
+ }else{
+  g+='<rect x="0" y="128" width="320" height="64" fill="'+road+'"/>';
+  if(sc.road==='t')g+='<rect x="128" y="128" width="64" height="192" fill="'+road+'"/>';
+  else g+='<rect x="128" y="0" width="64" height="320" fill="'+road+'"/>';
+  g+='<line x1="0" y1="160" x2="320" y2="160" '+dash+'/>';
+  if(sc.road==='t')g+='<line x1="160" y1="160" x2="160" y2="320" '+dash+'/>';
+  else g+='<line x1="160" y1="0" x2="160" y2="320" '+dash+'/>';
+ }
+ if(sc.zebra==='W'){for(var i=0;i<6;i++)
+  g+='<rect x="82" y="'+(133+i*10)+'" width="26" height="5" fill="#fff" opacity=".85"/>';}
+ return g;}
+function vehSvg(v,sc){
+ var p=vehPos(v);
+ if(v.kind==='ped')return '<g><circle cx="'+p.x+'" cy="'+(p.y-14)+'" r="7" fill="#fbbf24" stroke="#111" stroke-width="1.5"/>'+
+  '<path d="M'+p.x+','+(p.y-7)+' L'+p.x+','+(p.y+8)+' M'+p.x+','+(p.y-2)+' L'+(p.x-9)+','+(p.y+4)+
+  ' M'+p.x+','+(p.y-2)+' L'+(p.x+9)+','+(p.y-6)+' M'+p.x+','+(p.y+8)+' L'+(p.x-8)+','+(p.y+20)+
+  ' M'+p.x+','+(p.y+8)+' L'+(p.x+8)+','+(p.y+19)+'" stroke="#111827" stroke-width="4" stroke-linecap="round" fill="none"/>'+
+  '<circle cx="'+(p.x+16)+'" cy="'+(p.y-16)+'" r="10" fill="'+v.c+'"/>'+
+  '<text x="'+(p.x+16)+'" y="'+(p.y-11)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">'+v.l+'</text></g>';
+ var ap=arrowPath(v);
+ var g=ap?'<path d="'+ap+'" fill="none" stroke="'+v.c+'" stroke-width="4" '+
+   'stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#mpAh-'+sc.id+')"/>':'';
+ g+='<g transform="translate('+p.x+','+p.y+') rotate('+p.a+')">'+
+  '<rect x="-19" y="-11" width="38" height="22" rx="6" fill="'+v.c+'" stroke="#fff" stroke-width="2"/>'+
+  '<rect x="5" y="-8" width="8" height="16" rx="2" fill="#dbeafe" opacity=".9"/>'+
+  '<circle cx="12" cy="-11" r="3.4" fill="#111827"/><circle cx="12" cy="11" r="3.4" fill="#111827"/>'+
+  '<circle cx="-12" cy="-11" r="3.4" fill="#111827"/><circle cx="-12" cy="11" r="3.4" fill="#111827"/>'+
+  '<text transform="rotate('+(-p.a)+')" x="-5" y="5" text-anchor="middle" font-size="14" '+
+  'font-weight="900" fill="#fff">'+v.l+'</text></g>';
+ return g;}
+function scenSvg(sc){
+ var g='<svg viewBox="0 0 320 320" role="img" aria-label="'+esc(sc.title)+'">'+
+  '<defs><marker id="mpAh-'+sc.id+'" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">'+
+  '<path d="M0,0 L7,3 L0,6 Z" fill="#334155"/></marker></defs>'+roadsSvg(sc);
+ sc.signs.forEach(function(s){g+=signSvg(s);});
+ if(sc.agent)g+='<g stroke="#111827" stroke-width="5" stroke-linecap="round">'+
+  '<line x1="126" y1="146" x2="194" y2="146"/><line x1="160" y1="146" x2="160" y2="172"/>'+
+  '<line x1="160" y1="172" x2="148" y2="192"/><line x1="160" y1="172" x2="172" y2="192"/></g>'+
+  '<circle cx="160" cy="134" r="9" fill="#fbbf24" stroke="#111827" stroke-width="2"/>'+
+  '<rect x="150" y="142" width="20" height="16" rx="4" fill="#f97316"/>';
+ sc.vehicles.forEach(function(v){g+=vehSvg(v,sc);});
+ return g+'</svg>';}
+
+/* ---------- progressi incroci ---------- */
+function incProg(){try{return JSON.parse(localStorage.getItem('cqcIncrociV1')||'{}');}
+ catch(e){return{};}}
+function saveIncProg(p){try{localStorage.setItem('cqcIncrociV1',JSON.stringify(p));}catch(e){}}
+function renderIncProg(){var el=$('mpIncrociProg');if(!el)return;
+ var p=incProg(),done=SCEN.filter(function(s){return p[s.id];}).length;
+ el.textContent='Scenari completati: '+done+' / '+SCEN.length+
+  (done===SCEN.length?' · 🎉 Tutti completati, ottimo lavoro!':'');}
+var seqState={};
+window.mpSeqPick=function(id,l){
+ var sc=SCEN.filter(function(s){return s.id===id;})[0];if(!sc)return;
+ seqState[id]=seqState[id]||[];
+ if(seqState[id].indexOf(l)>=0)return;
+ seqState[id].push(l);paintSeq(sc);
+ if(false){
+  var nxt=sc.vehicles.filter(function(v){return seqState[id].indexOf(v.l)<0;})[0];
+  var target=nxt?$('mpBtn-'+id+'-'+nxt.l):$('mpVer-'+id);
+  if(target)setTimeout(function(){target.focus();},60);}};
+window.mpSeqReset=function(id){seqState[id]=[];
+ var sc=SCEN.filter(function(s){return s.id===id;})[0];if(sc)paintSeq(sc);
+ var fb=$('mpFb-'+id);if(fb){fb.hidden=true;fb.className='mpFb';}};
+function paintSeq(sc){
+ var seq=seqState[sc.id]||[];
+ var view=$('mpSeq-'+sc.id);
+ if(view)view.textContent=seq.length?seq.join('  →  '):'Tocca i veicoli in ordine…';
+ sc.vehicles.forEach(function(v){var b=$('mpBtn-'+sc.id+'-'+v.l);
+  if(b)b.disabled=seq.indexOf(v.l)>=0;});
+ var ver=$('mpVer-'+sc.id);if(ver)ver.disabled=seq.length!==sc.vehicles.length;}
+window.mpSeqVerify=function(id){
+ var sc=SCEN.filter(function(s){return s.id===id;})[0];if(!sc)return;
+ var seq=seqState[id]||[],fb=$('mpFb-'+id),ok=checkOrder(sc,seq);
+ if(ok){var p=incProg();p[id]=true;saveIncProg(p);renderIncProg();
+  var d=$('mpDone-'+id);if(d)d.textContent=' ✓ completato';}
+ if(fb){fb.hidden=false;fb.className='mpFb '+(ok?'good':'bad');
+  fb.innerHTML='<b>'+(ok?'✅ Ordine giusto!':'❌ Ordine da rivedere.')+'</b> '+
+   'Ordine corretto: <b>'+sc.order.join(' → ')+'</b>.<br>'+esc(sc.explain)+
+   '<br><span class="meta">'+esc(sc.norm)+'</span>';}
+ var ex=$('mpExpl-'+id);if(ex)ex.hidden=false;};
+window.mpToggleExpl=function(id){var ex=$('mpExpl-'+id);if(ex)ex.hidden=!ex.hidden;};
+function renderScen(){
+ var box=$('mpScenList');if(!box||box.dataset.done)return;box.dataset.done='1';
+ var p=incProg();
+ box.innerHTML=SCEN.map(function(sc){
+  var btns=sc.vehicles.map(function(v){
+   return '<button type="button" class="mpSeqBtn" id="mpBtn-'+sc.id+'-'+v.l+
+    '" style="background:'+v.c+'" aria-label="Veicolo '+v.l+
+    '" onclick="mpSeqPick(\''+sc.id+'\',\''+v.l+'\')">'+v.l+'</button>';}).join('');
+  return '<div class="card mpScen"><h3 style="margin-top:0">'+esc(sc.title)+
+   '<span class="mpDone" id="mpDone-'+sc.id+'">'+(p[sc.id]?' ✓ completato':'')+'</span></h3>'+
+   scenSvg(sc)+'<p>'+esc(sc.desc)+'</p>'+
+   '<p class="meta" style="margin-bottom:0">Chi passa, in ordine?</p>'+
+   '<div class="mpSeqRow">'+btns+'</div>'+
+   '<div class="mpSeqView" id="mpSeq-'+sc.id+'">Tocca i veicoli in ordine…</div>'+
+   '<div class="mpBtnRow"><button type="button" id="mpVer-'+sc.id+'" disabled '+
+   'onclick="mpSeqVerify(\''+sc.id+'\')">✔ Verifica ordine</button>'+
+   '<button type="button" class="sec" onclick="mpSeqReset(\''+sc.id+'\')">↺ Azzera</button>'+
+   '<button type="button" class="sec" onclick="mpToggleExpl(\''+sc.id+'\')">💡 Spiegazione</button></div>'+
+   '<div class="mpFb" id="mpFb-'+sc.id+'" hidden></div>'+
+   '<div class="mpExpl" id="mpExpl-'+sc.id+'" hidden><b>Perché:</b> '+esc(sc.explain)+
+   '<br><span class="meta">'+esc(sc.norm)+'</span></div></div>';}).join('');
+ SCEN.forEach(paintSeq);renderIncProg();}
+window.renderScen=renderScen;
+})();
+</script>
+<script id="v05Script">
+/* ===== v0.5: Incroci, Appunti, Impostazioni strutturate, tutor, griglia ===== */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc5(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function plain5(s){var t=document.createElement('textarea');t.innerHTML=String(s==null?'':s);return t.value.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+
+/* --- migrazione dati v0.4: registro per domanda (Appunti) --- */
+try{
+ if(!S.qLog)S.qLog={};
+ Object.keys(S.seen||{}).forEach(function(id){
+  if(!S.qLog[id])S.qLog[id]={seen:S.seen[id]||0,wrong:(S.qWrong||{})[id]||0,last:0,lastWrong:0,lastAnswer:null};
+ });
+ Object.keys(S.errors||{}).forEach(function(id){
+  if(!S.qLog[id])S.qLog[id]={seen:1,wrong:1,last:0,lastWrong:0,lastAnswer:null};
+ });
+ var _rec5=record;
+ record=function(q,ok){
+  _rec5(q,ok);
+  try{
+   var r=S.qLog[q.id]||{seen:0,wrong:0,last:0,lastWrong:0,lastAnswer:null};
+   r.seen=(r.seen||0)+1; if(!ok){r.wrong=(r.wrong||0)+1;r.lastWrong=Date.now();}
+   r.last=Date.now(); r.lastAnswer=ok;
+   S.qLog[q.id]=r; save();
+  }catch(e){}
+ };
+}catch(e){}
+
+/* --- sezioni nuove --- */
+var main=document.querySelector('main');
+if(main&&!$('appunti')){
+ var sec=document.createElement('section');sec.id='appunti';sec.hidden=true;
+ sec.innerHTML='<div class="card"><h2 style="margin-top:0">📓 Appunti</h2>'+
+  '<p class="meta">Errori dettagliati, argomenti deboli e domande mai sbagliate, dai tuoi dati reali.</p>'+
+  '<div id="appuntiBox"></div></div>';
+ main.appendChild(sec);
+}
+if(main&&!$('incroci')){
+ var tmp=document.createElement('div');tmp.innerHTML=window.__INC_SECTION05||'';
+ if(tmp.firstElementChild)main.appendChild(tmp.firstElementChild);
+}
+
+/* --- navigazione: nuove sezioni + profilo solo da Impostazioni --- */
+var _show5=show;
+show=function(id){
+ if(id==='incroci'||id==='appunti'){
+  ['home','exam','cards','study','stats','video','planner','thanks','profile','incroci','appunti'].forEach(function(x){
+   var e=$(x);if(e)e.hidden=x!==id;});
+  if(id==='appunti')renderAppunti5();
+  if(id==='incroci'&&typeof renderScen==='function')renderScen();
+  window.scrollTo(0,0);return;
+ }
+ _show5(id);
+ ['incroci','appunti'].forEach(function(x){var e=$(x);if(e)e.hidden=true;});
+ if(id==='home')refreshHome5();
+ if(id==='stats')renderStatsPie5();
+ if(id==='study')decorateStudy5();
+};
+
+/* --- Home: candidato + data esame, niente accesso profilo --- */
+function examDate5(){
+ try{
+  var p=loadProfile32();
+  if(p.dataEsame){var d=parseDay32(p.dataEsame);if(d)return fmtDate32(d);}
+  var c=calcProfile32(p);
+  if(c.est)return fmtDate32(c.est)+' (stimata da fine teoria)';
+ }catch(e){}
+ return 'da impostare in Impostazioni → Piano studio';
+}
+function refreshHome5(){
+ try{
+  var p=loadProfile32(),full=profFullName32(p);
+  var g=$('greetEl');if(g)g.textContent=full?('Ciao, '+full+'!'):'Ciao, candidato!';
+  var sub=document.querySelector('.greetSub');
+  if(sub)sub.innerHTML='📅 Data prevista esame: <b>'+esc5(examDate5())+'</b><br>Pronto a partire? La strada verso la CQC continua. 🚛';
+  var av=$('avatarHome');
+  if(av){av.removeAttribute('onclick');av.title='Foto candidato (modificabile da Impostazioni → Profilo)';av.style.cursor='default';}
+ }catch(e){}
+}
+function rebuildGrid5(){
+ var grid=document.querySelector('#home .actionGrid');if(!grid)return;
+ function tile(icon,title,sub,fn,wide){
+  var b=document.createElement('button');b.type='button';
+  b.className='actionTile'+(wide?' wide':'');
+  b.innerHTML='<span class="aIc">'+icon+'</span><b>'+title+'</b><span>'+sub+'</span>';
+  b.onclick=fn;return b;}
+ grid.innerHTML='';
+ grid.appendChild(tile('🗂️','Schede','Correzione immediata',function(){show('cards')}));
+ grid.appendChild(tile('📚','Studio','Riassunti, Leggi e ricerca',function(){show('study')}));
+ grid.appendChild(tile('📓','Appunti','Errori e argomenti deboli',function(){show('appunti')}));
+ grid.appendChild(tile('🚦','Incroci','Precedenze e ordine di passaggio',function(){show('incroci')}));
+ grid.appendChild(tile('📊','Statistiche','Torta 3D, indice e storico',function(){show('stats')}));
+ grid.appendChild(tile('🗺️','Pianificatore Viaggio Camion','Rotta, pause, riposi e divieti',function(){show('planner')},true));
+ grid.appendChild(tile('🧹','Resetta simulazioni','Pulisce simulazioni fatte e in corso',function(){if(window.openResetEx)openResetEx();},true));
+}
+
+/* --- Impostazioni: Profilo / Piano studio / Statistiche / Impostazioni --- */
+function buildSettings5(){
+ var panel=$('settingsPanel');if(!panel||$('setMenu5'))return;
+ var old=Array.prototype.slice.call(panel.childNodes);
+ var menu=document.createElement('div');menu.id='setMenu5';
+ menu.innerHTML='<div class="setMenu5">'+
+  '<button type="button" onclick="setSection5(\'profilo\')">👤<b>Profilo</b><span>Nome, cognome, foto, corso e presenze</span></button>'+
+  '<button type="button" onclick="setSection5(\'piano\')">🗓️<b>Piano studio</b><span>Ore settimanali e data prevista esame</span></button>'+
+  '<button type="button" onclick="setSection5(\'statistiche\')">📊<b>Statistiche</b><span>Torta 3D, indice, storico e capitoli</span></button>'+
+  '<button type="button" onclick="setSection5(\'impostazioni\')">⚙️<b>Impostazioni</b><span>Tema, sfondo, carattere, audio e transizioni</span></button></div>'+
+  '<div id="setPiano5" hidden><h3>🗓️ Piano studio</h3>'+
+  '<label>Ore di studio a settimana<input type="number" id="pianoOre5" min="0" max="60" step="0.5" inputmode="decimal"></label>'+
+  '<label>Data prevista esame<input type="date" id="pianoData5"></label>'+
+  '<p class="meta" id="pianoInfo5"></p>'+
+  '<p><button type="button" style="width:100%" onclick="savePiano5()">Salva piano studio</button></p></div>';
+ panel.insertBefore(menu,panel.children[1]||null);
+ var wrap=document.createElement('div');wrap.id='setOld5';wrap.hidden=true;
+ old.forEach(function(n){if(n!==panel.firstElementChild)wrap.appendChild(n);});
+ panel.appendChild(wrap);
+}
+window.setSection5=function(which){
+ var panel=$('settingsPanel');
+ if(which==='profilo'){if(panel)panel.hidden=true;show('profile');return;}
+ if(which==='statistiche'){if(panel)panel.hidden=true;show('stats');return;}
+ var piano=$('setPiano5'),old=$('setOld5');
+ if(piano)piano.hidden=which!=='piano';
+ if(old)old.hidden=which!=='impostazioni';
+ if(which==='piano'){
+  try{var p=loadProfile32();
+   if($('pianoOre5'))$('pianoOre5').value=p.oreSettimana||'';
+   if($('pianoData5'))$('pianoData5').value=p.dataEsame||'';
+   if($('pianoInfo5'))$('pianoInfo5').textContent='Data prevista esame attuale: '+examDate5()+'. Se non inserisci una data, viene stimata dalla fine teoria.';
+  }catch(e){}
+ }
+};
+window.savePiano5=function(){
+ try{
+  var p=loadProfile32();
+  p.oreSettimana=$('pianoOre5')?$('pianoOre5').value.trim():'';
+  p.dataEsame=$('pianoData5')?$('pianoData5').value:'';
+  saveProfileData32(p);
+  var ow=$('profOreSettimana');if(ow)ow.value=p.oreSettimana;
+  if(typeof renderProfSummary32==='function')renderProfSummary32();
+  refreshHome5();setSection5('piano');
+  if(window.toastEx)toastEx('Piano studio salvato.');
+ }catch(e){}
+};
+
+/* --- Statistiche: torta 3D sempre, dati reali --- */
+function renderStatsPie5(){
+ var box=$('statsBox');if(!box)return;
+ var old=$('statsPie5');if(old)old.remove();
+ var corrette=S.correct||0,daRip=Object.keys(S.errors||{}).length;
+ var recuperate=Math.max(0,(S.wrong||0)-daRip),tot=corrette+daRip+recuperate;
+ var bg='#c7d2e0';
+ if(tot){var a=corrette/tot*360,b=(corrette+daRip)/tot*360;
+  bg='conic-gradient(#30d158 0deg '+a+'deg,#ff9f0a '+a+'deg '+b+'deg,#ff453a '+b+'deg 360deg)';}
+ function row(c,l,v){return '<div><span class="dot34" style="background:'+c+'"></span>'+l+': <b>'+v+'</b>'+(tot?' ('+Math.round(v/tot*100)+'%)':'')+'</div>';}
+ var d=document.createElement('div');d.id='statsPie5';d.className='pieWrap34';
+ d.innerHTML='<div class="pie3d34" role="img" aria-label="Torta statistiche" style="background:'+bg+'"></div>'+
+  '<div class="pieLegend34"><h3>Le tue risposte ('+tot+')</h3>'+
+  (tot?row('#30d158','Corrette',corrette)+row('#ff9f0a','Da ripassare',daRip)+row('#ff453a','Errate recuperate',recuperate)
+      :'<span class="pieEmpty34">Nessuna risposta ancora: fai una scheda e qui vedrai i tuoi dati reali.</span>')+'</div>';
+ box.insertBefore(d,box.firstChild);
+}
+
+/* --- Tutor virtuale con smiley nel ripasso intelligente --- */
+function tutor5(ok,msg){
+ var card=document.querySelector('.coachCard');if(!card)return;
+ var t=$('tutor5');
+ if(!t){t=document.createElement('div');t.id='tutor5';t.className='tutor5';
+  card.appendChild(t);}
+ var faces=ok?['😊','🎉','💪','😄']:['🤔','🙂','📚','💡'];
+ t.innerHTML='<span class="tutorFace5">'+faces[Math.floor(Math.random()*faces.length)]+'</span><span>'+esc5(msg)+'</span>';
+ t.className='tutor5 '+(ok?'good':'bad');
+}
+var _ans5=answerCard;
+answerCard=function(v){
+ var q=cardQ[cardI],idx=cardI;_ans5(v);
+ try{var g=document.querySelector('.qgrid34');
+  if(g&&g.children[idx]){g.children[idx].className=(v===q.a?'ok34':'no34')+' cur';}}catch(e){}
+ try{
+  var ok=v===q.a;
+  tutor5(ok,ok?'Bravo! Risposta giusta. Continua così.':
+   'Non mollare: leggi la spiegazione, questa domanda tornerà nel ripasso intelligente.');
+  var fb=$('fb');
+  if(fb&&!fb.querySelector('.tutorInline5')){
+   var d=document.createElement('div');d.className='tutorInline5 '+(ok?'good':'bad');
+   d.innerHTML='<span class="tutorFace5">'+(ok?'😊':'🤔')+'</span><span><b>Tutor:</b> '+
+    (ok?'ottimo, hai capito il concetto.':'segna il perché: la rivedrai dopo 1, 3 e 7 giorni finché non la impari.')+'</span>';
+   fb.appendChild(d);
+  }
+ }catch(e){}
+};
+
+/* --- Studio: Leggi/Stop riassunti e spiegazioni --- */
+window.readText5=function(btn){
+ var box=btn.closest('.chapterSummary,details,.q,div');
+ var text=box?plain5(box.innerText||box.textContent):'';
+ text=text.replace(/🔊 Leggi|⏹ Stop|Allenati su questo capitolo/g,'').trim();
+ if(!text)return;
+ var chunks=text.match(/[^.!?;]+[.!?;]?/g)||[text],out=[],cur='';
+ chunks.forEach(function(p){p=p.trim();if(!p)return;
+  while(p.length>700){out.push(p.slice(0,700));p=p.slice(700);}
+  if((cur+' '+p).trim().length>700){if(cur)out.push(cur);cur=p;}else cur=(cur+' '+p).trim();});
+ if(cur)out.push(cur);
+ out.forEach(function(c,i){
+  if(window.AndroidBridge&&AndroidBridge.speak){
+   if(i===0)AndroidBridge.speak(c);
+   else setTimeout(function(){AndroidBridge.speak(c);},i*9000);
+  }else speak(c);
+ });
+};
+window.stopRead5=function(){
+ try{if(window.AndroidBridge&&AndroidBridge.stopSpeak)AndroidBridge.stopSpeak();}catch(e){}
+ try{speechSynthesis.cancel();}catch(e){}
+};
+function decorateStudy5(){
+ document.querySelectorAll('#study details, #study .chapterSummary').forEach(function(el){
+  if(el.querySelector('.readBtns5'))return;
+  var d=document.createElement('div');d.className='readBtns5';
+  d.innerHTML='<button type="button" class="sec" onclick="readText5(this)">🔊 Leggi riassunto</button>'+
+   '<button type="button" class="sec" onclick="stopRead5()">⏹ Stop</button>';
+  el.appendChild(d);
+ });
+}
+
+/* --- Appunti --- */
+function fmtLast5(ts){return ts?new Date(ts).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'prima della v0.5';}
+function qLine5(q,r,extra){
+ return '<div class="q"><p><span class="pill">Cap. '+q.c+' '+esc5(CH[q.c]?CH[q.c][0]:'')+'</span> '+
+  '<span class="pill">n. '+q.id+'</span></p><p class="big">'+esc5(plain5(q.t))+'</p>'+
+  '<p class="meta">Affrontata '+(r?r.seen:0)+' volte · sbagliata '+(r?r.wrong:0)+' volte · ultima occorrenza: '+
+  fmtLast5(r?r.last:0)+(extra?' · '+extra:'')+'</p>'+
+  '<p>'+explain(q)+'</p>'+
+  '<p><button type="button" class="sec" onclick="ripassaQ5('+q.id+')">🔁 Ripassa questa</button> '+
+  '<button type="button" class="sec" onclick="show(\'study\')">📚 Vai allo Studio</button></p></div>';
+}
+window.ripassaQ5=function(id){
+ var q=Q.filter(function(x){return x.id==id;})[0];if(!q)return;
+ show('cards');
+ var setup=$('cardSetup');if(setup)setup.style.display='none';
+ cardQ=[q];cardI=0;cardErr=0;cardWrong=[];
+ if(typeof cardAnswers34!=='undefined')cardAnswers34=[];
+ if(typeof beginSession31==='function')beginSession31([q],'immediato','Ripasso Appunti',q.c);
+ else nextCard();
+};
+function renderAppunti5(){
+ var box=$('appuntiBox');if(!box)return;
+ var log=S.qLog||{};
+ var errIds=Object.keys(S.errors||{});
+ var wrong=errIds.map(function(id){return Q.filter(function(q){return q.id==id;})[0]||S.errors[id];})
+  .filter(Boolean)
+  .sort(function(a,b){return ((log[b.id]||{}).wrong||0)-((log[a.id]||{}).wrong||0);});
+ var byChap={};
+ Object.keys(CH).forEach(function(c){var b=(S.byChap||{})[c]||{ok:0,no:0};
+  byChap[c]={ok:b.ok,no:b.no,n:b.ok+b.no,pct:(b.ok+b.no)?Math.round(b.ok/(b.ok+b.no)*100):null};});
+ var weak=Object.keys(byChap).filter(function(c){return byChap[c].n>=5;})
+  .sort(function(a,b){return byChap[a].pct-byChap[b].pct;}).slice(0,5);
+ var never=Q.filter(function(q){return !log[q.id]||!log[q.id].seen;});
+ var alwaysOk=Q.filter(function(q){var r=log[q.id];return r&&r.seen>0&&!r.wrong;});
+ var neverByChap={},okByChap={};
+ never.forEach(function(q){neverByChap[q.c]=(neverByChap[q.c]||0)+1;});
+ alwaysOk.forEach(function(q){okByChap[q.c]=(okByChap[q.c]||0)+1;});
+ function chapCounts(m){return Object.keys(CH).map(function(c){
+  return 'Cap. '+c+': '+(m[c]||0);}).join(' · ');}
+ var h='<div class="grid">'+
+  '<div class="stat"><b>'+wrong.length+'</b>errori da ripassare</div>'+
+  '<div class="stat"><b>'+never.length+'</b>mai affrontate</div>'+
+  '<div class="stat"><b>'+alwaysOk.length+'</b>affrontate, mai sbagliate</div>'+
+  '<div class="stat"><b>'+(S.tot||0)+'</b>risposte totali</div></div>';
+ h+='<h3>❌ Errori dettagliati ('+wrong.length+')</h3>';
+ h+=wrong.length?wrong.slice(0,50).map(function(q){
+   var r=log[q.id]||{};
+   return qLine5(q,r,'ultimo errore: '+fmtLast5(r.lastWrong));}).join('')
+  :'<p class="meta">Nessun errore da ripassare. Ottimo!</p>';
+ h+='<h3>🎯 Argomenti deboli</h3>';
+ h+=weak.length?weak.map(function(c){
+   var b=byChap[c];
+   return '<p><b>Cap. '+c+' — '+esc5(CH[c][0])+'</b>: '+b.pct+'% corrette ('+b.ok+' giuste, '+b.no+' sbagliate su '+b.n+') '+
+    '<button type="button" class="sec" onclick="studyChapter('+c+')">Allenati</button></p>';}).join('')
+  :'<p class="meta">Servono almeno 5 risposte per capitolo per individuare gli argomenti deboli.</p>';
+ h+='<h3>🌱 Mai sbagliate</h3>'+
+  '<p><b>Mai affrontate: '+never.length+'</b> domande.<br><span class="meta">'+chapCounts(neverByChap)+'</span></p>'+
+  '<p><b>Affrontate e sempre corrette: '+alwaysOk.length+'</b> domande.<br><span class="meta">'+chapCounts(okByChap)+'</span></p>';
+ if(alwaysOk.length){
+  h+='<details><summary>Vedi le sempre corrette (prime 30)</summary>'+
+   alwaysOk.slice(0,30).map(function(q){return qLine5(q,log[q.id]);}).join('')+'</details>';
+ }
+ if(never.length){
+  h+='<p><button type="button" style="width:100%" onclick="ripassaQ5('+never[0].id+')">▶ Parti da una mai affrontata</button></p>';
+ }
+ box.innerHTML=h;
+}
+window.renderAppunti5=renderAppunti5;
+
+function init5(){
+ buildSettings5();rebuildGrid5();refreshHome5();decorateStudy5();
+ var tp=$('tabProfile');if(tp)tp.style.display='none';
+ tutor5(true,'Sono il tuo tutor: ripassiamo gli errori finché non diventano punti di forza.');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init5);
+else init5();
+setTimeout(init5,400);setTimeout(function(){rebuildGrid5();refreshHome5();},1300);
+})();
+
+</script>
+</body></html>
